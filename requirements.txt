@@ -1,0 +1,11 @@
+# install PyTorch for your machine first: https://pytorch.org/get-started/locally/
+torch
+torchvision
+timm
+opencv-python
+numpy
+pandas
+scikit-learn
+matplotlib
+huggingface_hub
+grad-cam
