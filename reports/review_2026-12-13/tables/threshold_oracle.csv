@@ -1,0 +1,10 @@
+config,seed,bal_acc_at_0_5,best_bal_acc_oracle,best_threshold
+CBAM: NOAA -> esahit (unseen),42,0.579,0.605,0.67
+CBAM: NOAA -> esahit (unseen),7,0.546,0.557,0.49
+CBAM: NOAA -> esahit (unseen),2026,0.541,0.56,0.65
+No attention: NOAA -> esahit (unseen),42,0.463,0.525,0.28
+No attention: NOAA -> esahit (unseen),7,0.515,0.526,0.32
+No attention: NOAA -> esahit (unseen),2026,0.542,0.568,0.34
+CBAM: esahit -> NOAA (unseen),42,0.542,0.544,0.42
+CBAM: esahit -> NOAA (unseen),7,0.611,0.615,0.44
+CBAM: esahit -> NOAA (unseen),2026,0.614,0.62,0.59

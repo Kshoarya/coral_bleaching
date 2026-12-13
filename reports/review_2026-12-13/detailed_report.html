@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coral project review</title>
+<link rel="stylesheet" href="report.css">
+</head>
+<body>
+
+<!-- =============================================================== 1 COVER -->
+<section class="page">
+  <div class="kicker">Detailed review · 13 Dec 2026</div>
+  <h1>Coral Bleaching Classification: Code, Results and Next Steps</h1>
+  <p class="sub">An independent check of the MobileNetV3 + CBAM pipeline: code review, results for 3 seeds (42, 7, 2026),
+    extra diagnostics run on the saved models, an assessment of whether the work is publishable, and a plan.</p>
+
+  <div class="box">
+    <p><b>The short answer, in five points</b></p>
+    <ol>
+      <li><b>The code is clean and mostly standard.</b> CBAM matches the original paper (Woo et al., 2018). Training and evaluation are better than
+        typical student work (grouped split, multiple seeds, bootstrap CIs, McNemar test). No bug explains the weak CBAM result.</li>
+      <li><b>CBAM fails to help because of <i>where</i> it is placed, not because it is coded wrong.</b> It sits once, after the last layer, on a
+        tiny 7×7 map, behind a backbone that already has channel attention (SE) in 8 of its 16 blocks. In that position it can only re-weight
+        what the classifier already sees. A null result is expected.</li>
+      <li><b>In-dataset results are solid:</b> NOAA test AUC 0.948 ± 0.004, F1 0.867 ± 0.006. But the NOAA test set is 93% one island (Maui).
+        On the 155 Oahu test patches, every model scores <b>below chance (AUC ≈ 0.40)</b>.</li>
+      <li><b>Cross-dataset results are close to chance</b> (AUC 0.51–0.63). The bottleneck is domain shift, not the classifier head.
+        <b>New: tiling esahit photos into 2×2 crops at test time lifts AUC from 0.58 to 0.77 with no retraining.</b> Most of the gap is a
+        scale mismatch (close-up patches vs. whole scenes), and with tiling CBAM and no attention are equal (page 14).</li>
+      <li><b>Not yet publishable as "attention improves coral classification".</b> It can be publishable as a rigorous, leak-free
+        benchmark of what does and does not transfer, once ResNet50, preprocessing and a better test design are added (pages 18–19).</li>
+    </ol>
+  </div>
+
+  <h3>Contents (one topic per page)</h3>
+  <ol class="toc">
+    <li>Summary (this page)</li>
+    <li>Project goals vs. where we are</li>
+    <li>Code review: what is correct and standard</li>
+    <li>Code review: issues found, ranked</li>
+    <li>Why CBAM does not help: diagnosis</li>
+    <li>How to make the attention part meaningful</li>
+    <li>Results: all metrics, 3 seeds</li>
+    <li>Confusion matrices</li>
+    <li>ROC and precision-recall curves</li>
+    <li>Calibration and score distributions</li>
+    <li>Training curves</li>
+    <li>CBAM vs no attention: statistical tests</li>
+    <li>Hidden finding: the NOAA test set is really a Maui test set</li>
+    <li>Cross-dataset failure and quick fixes</li>
+    <li>Data leakage check on esahit</li>
+    <li>Explainability (XAI) review</li>
+    <li>Model size and speed (corrected)</li>
+    <li>Is it publishable?</li>
+    <li>Next steps, in priority order</li>
+    <li>Appendix: per-seed numbers and how to reproduce</li>
+  </ol>
+  <p class="small">Every number here comes from files in the repo: <code>results/MobileNet/*.csv</code>, <code>runs/MobileNet/*/preds_*.csv</code>
+    and <code>history.csv</code>. The extra checks come from <code>reports/review_2026-12-13/analyze.py</code>, which only runs inference on the saved
+    <code>best.pt</code> checkpoints, with no retraining.</p>
+</section>
+
+<!-- =============================================================== 2 GOALS -->
+<section class="page">
+  <div class="kicker">2 · Context</div>
+  <h2>Project goals vs. where we are</h2>
+  <p class="sub">From the First Review deck (IDP_review1_.pptx). Main objective: <i>a lightweight, explainable coral bleaching classifier that
+    combines underwater preprocessing with a CNN and generalises across datasets.</i></p>
+  <table>
+    <tr><th style="width:26%">Objective / gap</th><th style="width:12%">Status</th><th>Evidence and what is missing</th></tr>
+    <tr><td><b>O1</b> Multi-source dataset, duplicates removed, labels standardised</td><td><span class="tag t-ok">DONE</span></td>
+      <td>NOAA + esahit (BU, HBD, Eilat), 3-way duplicate detection, grouped split in <code>shared/splits_share.csv</code>. Two issues remain:
+        the NOAA test set covers only 2 islands (page 13), and esahit has no grouping beyond exact and near duplicates (page 15).</td></tr>
+    <tr><td><b>O1</b> Preprocessing / enhancement pipeline</td><td><span class="tag t-high">MISSING</span></td>
+      <td><code>preprocessing/</code> is empty (README only). The <code>--variant</code> hook in <code>data.py</code> is ready to use.
+        One personal wbclahe run exists (in the PDF), but it is not in the repo.</td></tr>
+    <tr><td><b>O2</b> Lightweight attention CNN, class-weighted loss</td><td><span class="tag t-med">PARTIAL</span></td>
+      <td>MobileNetV3 + CBAM and the no-attention ablation are done for 3 seeds (NOAA→esahit). Missing: the ResNet50 baseline (<code>training/</code> is
+        empty), the no-attention run for esahit→NOAA, and the SE-only ablation (already coded, never run).</td></tr>
+    <tr><td><b>O2</b> Within- and cross-dataset metrics; size and speed</td><td><span class="tag t-ok">DONE</span></td>
+      <td>Accuracy, precision, recall, specificity, F1, ROC-AUC, PR-AUC, ECE and CIs are all logged. The parameter count has a bug (page 17).</td></tr>
+    <tr><td><b>O3</b> Grad-CAM / Score-CAM with checks</td><td><span class="tag t-med">PARTIAL</span></td>
+      <td>Three CAM methods plus sanity and deletion/insertion checks, for one seed, raw images only. Missing: the raw vs. enhanced comparison
+        (the deck promises it) and the ResNet50 comparison.</td></tr>
+    <tr><td><b>G5</b> Cross-dataset generalisation</td><td><span class="tag t-high">NOT MET</span></td>
+      <td>AUC 0.58 (NOAA→esahit) and 0.63 (esahit→NOAA). This is the central research gap, and it is still open.</td></tr>
+    <tr><td><b>G4</b> Lightweight / real-time</td><td><span class="tag t-ok">MET</span></td>
+      <td>3.1 M parameters actually used, 0.21 GFLOPs, ≈23 ms per image on CPU.</td></tr>
+    <tr><td>Demo app</td><td><span class="tag t-ok">DONE</span></td><td><code>app/app.py</code> (Gradio + Grad-CAM) is ready to use.</td></tr>
+  </table>
+  <div class="box warn"><p><b>Note on the deck:</b> the title promises a framework <i>"using underwater image enhancement"</i>. Enhancement is
+    the part with the least evidence so far, and the one wbclahe run made cross-dataset results worse. Plan for the possibility that
+    enhancement does not help. That is still a valid, publishable finding if tested properly (Awad et al. 2025 [3] reports the same for detection).</p></div>
+</section>
+
+<!-- =============================================================== 3 CODE OK -->
+<section class="page">
+  <div class="kicker">3 · Code review</div>
+  <h2>What is correct and standard</h2>
+  <p class="sub">Files reviewed: <code>MobileNet/models.py, data.py, train.py, evaluate.py, benchmark.py, summarize_seeds.py</code>,
+    <code>xai/explain.py</code>, <code>app/app.py</code>.</p>
+  <table>
+    <tr><th style="width:24%">Part</th><th style="width:10%">Verdict</th><th>Detail</th></tr>
+    <tr><td>CBAM channel attention</td><td><span class="tag t-ok">STANDARD</span></td>
+      <td>A shared 2-layer MLP (reduction r = 16) applied to both average-pooled and max-pooled features, summed, then a sigmoid. Identical to Woo et al., Eq. 2.</td></tr>
+    <tr><td>CBAM spatial attention</td><td><span class="tag t-ok">STANDARD</span></td>
+      <td>Channel-wise mean and max maps are stacked, passed through a 7×7 conv, then a sigmoid. Applied after channel attention, in the paper's order (Eq. 3).</td></tr>
+    <tr><td>SE ablation module</td><td><span class="tag t-ok">OK</span></td>
+      <td>Reuses ChannelAttention (avg + max). Strict SE (Hu et al.) uses average pooling only, a small difference worth stating in the paper.</td></tr>
+    <tr><td>Backbone</td><td><span class="tag t-ok">STANDARD</span></td>
+      <td>timm <code>mobilenetv3_large_100</code>, ImageNet-pretrained, features taken from <code>forward_features</code> (960 × 7 × 7).</td></tr>
+    <tr><td>Optimisation</td><td><span class="tag t-ok">GOOD</span></td>
+      <td>AdamW, backbone LR = head LR / 10, 1 warm-up epoch then cosine decay, 2 frozen epochs, AMP, gradient clipping at 5. Early stopping on validation macro-F1 (patience 7).</td></tr>
+    <tr><td>Loss</td><td><span class="tag t-ok">GOOD</span></td>
+      <td>Class-weighted cross-entropy (as promised in the deck) plus label smoothing 0.1.</td></tr>
+    <tr><td>Augmentation</td><td><span class="tag t-ok">GOOD</span></td>
+      <td>Flips, 90° rotations, mild colour jitter (correctly small, because whiteness <i>is</i> the signal), and a physically motivated
+        <code>WaterCast</code> (I = J·t + B·(1−t)). WaterCast is a nice, defensible domain-randomisation idea.</td></tr>
+    <tr><td>Data split</td><td><span class="tag t-ok">GOOD</span></td>
+      <td>One shared CSV, never re-split; grouped by site-year; no group crosses splits (verified again here: 0 of 2,324 source photos appear in two splits).</td></tr>
+    <tr><td>Metrics</td><td><span class="tag t-ok">GOOD</span></td>
+      <td>All metrics computed correctly (positive class = bleached; specificity from the confusion matrix). Bootstrap 95% CIs, ECE,
+        and McNemar with continuity correction are all correct.</td></tr>
+    <tr><td>Seeds</td><td><span class="tag t-ok">GOOD</span></td>
+      <td>3 seeds with mean ± SD. This is what exposed the "seed-42 CBAM gain" as luck. Keep doing this.</td></tr>
+    <tr><td>Grad-CAM target layer</td><td><span class="tag t-ok">OK</span></td>
+      <td>The hook sits after attention, on the final 7×7 map. With GAP → BN → Linear, Grad-CAM here is equivalent to classic CAM, which is correct but coarse.</td></tr>
+  </table>
+  <div class="box good"><p><b>Bottom line:</b> I found no bug that would hide a real CBAM gain or inflate the NOAA results. The problems are
+    design choices (next page), not coding errors.</p></div>
+</section>
+
+<!-- =============================================================== 4 ISSUES -->
+<section class="page">
+  <div class="kicker">4 · Code review</div>
+  <h2>Issues found, ranked</h2>
+  <table>
+    <tr><th style="width:5%">#</th><th style="width:9%">Severity</th><th style="width:30%">Issue</th><th>Why it matters / fix</th></tr>
+    <tr><td>1</td><td><span class="tag t-high">HIGH</span></td><td>CBAM placed once on the final 7×7 map (<code>models.py</code> lines 68–75), not inside the blocks</td>
+      <td>The paper inserts CBAM in <i>every</i> residual block. Here, channel attention followed by global pooling only rescales each pooled feature
+        (GAP(x·a) = a·GAP(x)), which the BN + Linear layer can already do. With 7×7 positions, spatial attention reduces to a weighted
+        average pool. See pages 5–6.</td></tr>
+    <tr><td>2</td><td><span class="tag t-high">HIGH</span></td><td>The NOAA test set is a single merged group (11 site-years, 93% Maui, all 2019)</td>
+      <td>Duplicate-merging chained 11 site-years into one 2,094-image group. The headline 0.948 AUC is a "new Maui sites" score, and Oahu scores below chance.
+        Fix: leave-one-island-out or 5-fold GroupKFold (page 13).</td></tr>
+    <tr><td>3</td><td><span class="tag t-med">MED</span></td><td>Multiplicative attention with no residual path</td>
+      <td><code>x * ca * sa</code> scales the pretrained features by ≈0.25 at initialisation and can only suppress them. In the paper, CBAM output is
+        added back through the block's identity shortcut. Fix: <code>x + γ·(x·att − x)</code> with γ initialised to 0.</td></tr>
+    <tr><td>4</td><td><span class="tag t-med">MED</span></td><td>Parameter count includes an unused layer (<code>benchmark.py</code> line 36)</td>
+      <td>timm keeps MobileNetV3's <code>conv_head</code> (1.23 M parameters) even though <code>forward_features</code> never uses it. The true sizes are 2.98 M
+        (no attention) and 3.09 M (CBAM), not 4.21 M and 4.32 M. The PDF and slides need correcting (page 17).</td></tr>
+    <tr><td>5</td><td><span class="tag t-med">MED</span></td><td>The pretrained <code>conv_head</code> (960→1280, hardswish) is thrown away</td>
+      <td>The standard MobileNetV3 classifier uses it. This is not wrong, but it is a non-standard head; say so, or use
+        <code>forward_head(..., pre_logits=True)</code> for a by-the-book baseline.</td></tr>
+    <tr><td>6</td><td><span class="tag t-med">MED</span></td><td>esahit is split image-by-image (1,500 groups for 1,500 images)</td>
+      <td>esahit contains rotated or mirrored copies of the same photo. The check on page 15 finds that 8.8% of esahit test images are near-copies of training images, so the 0.996 AUC is optimistic.</td></tr>
+    <tr><td>7</td><td><span class="tag t-med">MED</span></td><td><code>RandomResizedCrop(scale=0.6–1.0)</code> on point-annotated NOAA patches</td>
+      <td>A NOAA label describes the coral under the <i>centre point</i>. A 60%-area crop can move or remove that point, which creates label noise.
+        Use a centre-preserving crop or a scale of at least 0.8.</td></tr>
+    <tr><td>8</td><td><span class="tag t-low">LOW</span></td><td>Label smoothing makes the in-dataset model under-confident</td>
+      <td>Visible on the reliability plot (page 10). Either drop smoothing or apply temperature scaling on the validation set before reporting ECE.</td></tr>
+    <tr><td>9</td><td><span class="tag t-low">LOW</span></td><td>Backbone BatchNorm keeps updating during the "frozen" epochs</td>
+      <td><code>requires_grad=False</code> does not stop BatchNorm running statistics from updating. This is harmless, but describe it accurately in the methods section.</td></tr>
+    <tr><td>10</td><td><span class="tag t-low">LOW</span></td><td>Not bit-reproducible</td>
+      <td>No <code>cudnn.deterministic</code> setting and no worker seeding. The seed-to-seed SD already covers this, so it is fine for the paper.</td></tr>
+    <tr><td>11</td><td><span class="tag t-low">LOW</span></td><td>McNemar only tests accuracy at the 0.5 threshold</td>
+      <td>For AUC differences, use a paired bootstrap or DeLong test (added on page 12).</td></tr>
+    <tr><td>12</td><td><span class="tag t-low">LOW</span></td><td>The ablation grid is incomplete</td>
+      <td>No no-attention run for esahit→NOAA, no SE-only run, and seeds 7 and 2026 have no XAI. All are needed for a fair comparison.</td></tr>
+  </table>
+</section>
+
+<!-- =============================================================== 5 WHY CBAM -->
+<section class="page">
+  <div class="kicker">5 · The attention question</div>
+  <h2>Why CBAM does not help: diagnosis</h2>
+  <p class="sub">CBAM giving no improvement is concerning only if it was expected to help. Given how it is wired here, a null result is the most
+    likely outcome. There are four reasons.</p>
+
+  <h3>Reason 1: it sits where it can add almost nothing</h3>
+  <pre>image → MobileNetV3 (16 blocks, 8 already contain SE channel attention) → 960×7×7 map → CBAM → avg-pool → BN → Linear</pre>
+  <ul>
+    <li><b>Channel half:</b> the backbone already applies SE (channel attention) in 8 of 16 blocks, including the late ones, so this repeats it.
+      After global pooling, multiplying channel <i>c</i> by a<sub>c</sub> is just a per-image rescaling of one input to a linear classifier.</li>
+    <li><b>Spatial half:</b> on a 7×7 grid, a 7×7 convolution sees the whole map at once, so spatial attention becomes a learned
+      weighted average pool over 49 cells. It cannot pick out fine structures such as a bleached branch tip.</li>
+  </ul>
+
+  <h3>Reason 2: in-dataset, there is little left to gain</h3>
+  <p>NOAA test AUC is already 0.95. Both models make almost the same mistakes: per seed, only 81–99 of 2,094 patches are classified differently, and those
+    differences split evenly in both directions (McNemar p = 0.27–1.0). Errors at this level are mostly ambiguous patches and label noise, which attention cannot fix.</p>
+
+  <h3>Reason 3: the cross-dataset "gain" is seed noise on a broken task</h3>
+  <p>On esahit, CBAM's ΔAUC is +0.21, +0.04 and −0.02 across the three seeds. When a model is near chance, small random differences in what it learned
+    swing the score by ±0.1. That is variance, not an attention effect (page 12).</p>
+
+  <h3>Reason 4: what the attention actually learned</h3>
+  <p>The checkpoints were probed to measure how much the CBAM weights vary (NOAA-trained, 3 seeds):</p>
+  <table class="tight"><tr><th>Seed</th><th>Data</th><th class="num">Channel weight mean</th><th class="num">SD across channels (one image)</th><th class="num">SD across images (one channel)</th>
+<th class="num">Spatial weight mean</th><th class="num">SD across positions</th><th class="num">Max / min position</th></tr><tr><td>42</td><td>NOAA test</td><td class='num'>0.52</td><td class='num'>0.45</td><td class='num'>0.08</td><td class='num'>0.70</td><td class='num'>0.24</td><td class='num'>7.7×</td></tr><tr><td>42</td><td>esahit</td><td class='num'>0.52</td><td class='num'>0.44</td><td class='num'>0.07</td><td class='num'>0.71</td><td class='num'>0.23</td><td class='num'>6.5×</td></tr><tr><td>7</td><td>NOAA test</td><td class='num'>0.48</td><td class='num'>0.46</td><td class='num'>0.07</td><td class='num'>0.77</td><td class='num'>0.18</td><td class='num'>3.6×</td></tr><tr><td>7</td><td>esahit</td><td class='num'>0.48</td><td class='num'>0.45</td><td class='num'>0.06</td><td class='num'>0.78</td><td class='num'>0.19</td><td class='num'>4.7×</td></tr><tr><td>2026</td><td>NOAA test</td><td class='num'>0.51</td><td class='num'>0.45</td><td class='num'>0.07</td><td class='num'>0.65</td><td class='num'>0.23</td><td class='num'>6.6×</td></tr><tr><td>2026</td><td>esahit</td><td class='num'>0.51</td><td class='num'>0.45</td><td class='num'>0.07</td><td class='num'>0.67</td><td class='num'>0.23</td><td class='num'>7.6×</td></tr></table>
+<ul><li><b>Channel attention acts as a fixed on/off switch.</b> Within an image the 960 weights spread from about 0 to 1 (SD ≈ 0.45), so roughly half the channels are muted. But a given channel's
+weight barely changes from image to image (SD ≈ 0.07). In practice it is an almost <i>input-independent</i> channel selection, which the Linear classifier could learn by itself.
+This is why it adds nothing.</li>
+<li><b>Spatial attention is active:</b> some of the 49 positions get 3.6–7.7× more weight than others. It does learn where to pool, but on NOAA the pooled result is
+just as good without it.</li>
+<li>The attention behaves the same on esahit as on NOAA, so it does not adapt to the new domain.</li></ul>
+
+  <div class="box"><p><b>So is something wrong with the code?</b> No. The implementation is textbook. The <i>experimental design</i> asks CBAM to do a
+    job (re-weight an already-pooled, already-SE-attended 7×7 map) where the theory predicts little benefit. Woo et al. reported gains of about 1–2%
+    top-1 on ImageNet with CBAM in <i>every</i> block of networks trained from scratch, not as a single head module on a fine-tuned backbone.</p></div>
+</section>
+
+<!-- =============================================================== 6 FIX ATTENTION -->
+<section class="page">
+  <div class="kicker">6 · The attention question</div>
+  <h2>How to make the attention part meaningful</h2>
+  <p class="sub">Four options, in order of effort. A and B are small code changes. C changes what the paper claims about attention.</p>
+
+  <h3>A. Residual, zero-initialised CBAM (≈10 lines)</h3>
+  <p>Start as an exact identity so the pretrained features are untouched, and let the network learn how much attention to use:</p>
+<pre>class ResidualCBAM(nn.Module):
+    def __init__(self, c, r=16, k=7):
+        super().__init__()
+        self.cbam = CBAM(c, r, k)
+        self.gamma = nn.Parameter(torch.zeros(1))      # starts as identity
+    def forward(self, x):
+        return x + self.gamma * (self.cbam(x) - x)</pre>
+
+  <h3>B. CBAM inside the backbone, at several stages (the paper's way)</h3>
+  <p>Insert residual CBAM after the 28×28 (40-ch), 14×14 (112-ch) and 7×7 (160-ch) stages. Spatial attention then works at a resolution where
+    coral structure is visible:</p>
+<pre>stage_ch = {2: 40, 4: 112, 5: 160}                   # timm mobilenetv3_large_100 stages
+for i, c in stage_ch.items():
+    self.backbone.blocks[i] = nn.Sequential(self.backbone.blocks[i], ResidualCBAM(c, r=8))</pre>
+  <p>For ResNet50 (Role B), the canonical CBAM-ResNet50 puts CBAM inside each bottleneck, before the residual addition. Use that, not a head module,
+    so the two backbones are compared fairly.</p>
+
+  <h3>C. Reframe what attention is for</h3>
+  <ul>
+    <li><b>Robustness, not accuracy:</b> test whether attention narrows the <i>cross-dataset</i> gap. That is the real problem (G5), and the claim can be falsified.</li>
+    <li><b>Explainability:</b> test whether CBAM's spatial map overlaps coral tissue better than Grad-CAM. This needs a small set of coral masks
+      (≈100–200 hand-drawn; <code>explain.py</code> already supports <code>--masks</code>).</li>
+    <li><b>Centre prior:</b> NOAA labels describe the centre point. A spatial attention map that learns to look at the centre is a meaningful, explainable
+      result in its own right. Measure it.</li>
+  </ul>
+
+  <h3>D. Run the full ablation table, otherwise reviewers will ask for it</h3>
+  <table>
+    <tr><th>Variant</th><th>Where</th><th>Purpose</th></tr>
+    <tr><td>none</td><td>—</td><td>baseline (done)</td></tr>
+    <tr><td>SE head</td><td>after backbone</td><td>channel-only control (coded, not run)</td></tr>
+    <tr><td>CBAM head</td><td>after backbone</td><td>current model (done)</td></tr>
+    <tr><td>Residual CBAM, multi-stage</td><td>inside backbone</td><td>the paper's design (new)</td></tr>
+  </table>
+  <p>Run 5 seeds each, both directions, and use the same island-level test design (page 13). Report ΔAUC with paired CIs, not single runs.</p>
+  <div class="box warn"><p><b>Be ready for the honest outcome:</b> even a correctly placed CBAM may add only about 0–1% in-dataset. If so, report it as a
+    well-controlled null result and put the paper's weight on the generalisation and explainability findings.</p></div>
+</section>
+
+<!-- =============================================================== 7 METRICS -->
+<section class="page">
+  <div class="kicker">7 · Results</div>
+  <h2>All metrics, 3 seeds (mean ± SD)</h2>
+  <p class="sub">Positive class = bleached. Threshold 0.5. Recall = bleached coral found. Specificity = healthy coral correctly left alone.</p>
+  <table class="tight">
+    <tr><th>Model</th><th>Train → Test</th><th class="num">n</th><th class="num">Acc</th><th class="num">Bal. acc</th><th class="num">Precision</th>
+      <th class="num">Recall</th><th class="num">Specif.</th><th class="num">F1</th><th class="num">ROC-AUC</th><th class="num">PR-AUC</th><th class="num">ECE</th></tr>
+    <tr><td>MBv3 + CBAM</td><td>NOAA → NOAA test</td><td class="num">2,094</td><td class="num">.885±.004</td><td class="num">.884±.005</td><td class="num">.858±.005</td><td class="num">.876±.016</td><td class="num">.891±.007</td><td class="num">.867±.006</td><td class="num">.948±.004</td><td class="num">.938±.006</td><td class="num">.056</td></tr>
+    <tr><td>MBv3, none</td><td>NOAA → NOAA test</td><td class="num">2,094</td><td class="num">.888±.003</td><td class="num">.887±.003</td><td class="num">.859±.006</td><td class="num">.883±.005</td><td class="num">.892±.006</td><td class="num">.871±.003</td><td class="num">.950±.001</td><td class="num">.940±.000</td><td class="num">.055</td></tr>
+    <tr><td>MBv3 + CBAM</td><td>NOAA → esahit (unseen)</td><td class="num">1,080</td><td class="num">.539±.020</td><td class="num">.555±.021</td><td class="num">.483±.016</td><td class="num">.693±.028</td><td class="num">.418±.017</td><td class="num">.569±.020</td><td class="num">.580±.041</td><td class="num">.499±.039</td><td class="num">.144</td></tr>
+    <tr><td>MBv3, none</td><td>NOAA → esahit (unseen)</td><td class="num">1,080</td><td class="num">.503±.059</td><td class="num">.506±.040</td><td class="num">.455±.043</td><td class="num">.534±.124</td><td class="num">.479±.200</td><td class="num">.482±.036</td><td class="num">.506±.081</td><td class="num">.435±.060</td><td class="num">.169</td></tr>
+    <tr><td>MBv3 + CBAM</td><td>esahit → esahit test</td><td class="num">155</td><td class="num">.968±.007</td><td class="num">.970±.004</td><td class="num">.940±.027</td><td class="num">.990±.017</td><td class="num">.950±.024</td><td class="num">.964±.006</td><td class="num">.996±.001</td><td class="num">.995±.001</td><td class="num">.084</td></tr>
+    <tr><td>MBv3 + CBAM</td><td>esahit → NOAA (unseen)</td><td class="num">10,379</td><td class="num">.599±.042</td><td class="num">.589±.041</td><td class="num">.476±.051</td><td class="num">.547±.102</td><td class="num">.631±.088</td><td class="num">.506±.053</td><td class="num">.631±.056</td><td class="num">.518±.066</td><td class="num">.133</td></tr>
+  </table>
+  <img src="figures/metric_bars.png" style="width:100%">
+  <p class="cap">Bars = mean of 3 seeds; dots = individual seeds. Dotted line = 0.5. On NOAA the two models are indistinguishable. On esahit both sit near
+    chance, and the no-attention model's spread (recall 0.40–0.64, specificity 0.29–0.69) shows it is unstable rather than worse.</p>
+  <div class="box"><p><b>How to read the cross-dataset rows:</b> a PR-AUC baseline equals the share of bleached images (esahit 0.44, NOAA 0.38). CBAM's 0.50
+    on esahit is barely above that, and no-attention's 0.435 is <i>at</i> chance. The high recall (0.69) and low specificity (0.42) mean the NOAA model calls most
+    esahit images "bleached". esahit photos are brighter and more colourful, and to a NOAA-trained model "pale" means bleached.</p></div>
+</section>
+
+<!-- =============================================================== 8 CONFUSION -->
+<section class="page">
+  <div class="kicker">8 · Results</div>
+  <h2>Confusion matrices</h2>
+  <p class="sub">Row-normalised (each row sums to 100%), pooled over the 3 seeds. The counts in brackets are per-seed averages.</p>
+  <img src="figures/confusion_matrices.png" style="width:100%">
+  <h3>What they show</h3>
+  <ul>
+    <li><b>Top row, in-dataset:</b> errors are balanced. About 11% of healthy patches are called bleached and about 12% of bleached are missed. CBAM and
+      no attention are nearly identical, within 6 patches per cell.</li>
+    <li><b>esahit test (top right):</b> 95% / 99%. Treat this with caution: 155 images, of which 68 are bleached, and some are rotated copies of training images (page 15).</li>
+    <li><b>Bottom row, cross-dataset:</b> the matrices are nearly flat. A NOAA-trained model labels 58% of healthy esahit corals as bleached (CBAM). Without attention
+      it is a coin toss (48% / 53%). The esahit-trained model applied to NOAA misses 45% of bleaching.</li>
+  </ul>
+  <div class="box warn"><p><b>For monitoring use:</b> the most costly error is a <i>missed bleaching event</i> (false negative). In-dataset, about 1 in 8
+    bleached patches is missed at threshold 0.5. If the goal is early warning, lower the threshold to trade some precision for recall. Choose it on the
+    <b>validation</b> set (for example, the lowest threshold that keeps precision ≥ 0.8), never on the test set. Validation predictions are not saved yet, so
+    <code>train.py</code> needs to write <code>preds_val.csv</code>.</p></div>
+</section>
+
+<!-- =============================================================== 9 ROC/PR -->
+<section class="page">
+  <div class="kicker">9 · Results</div>
+  <h2>ROC and precision-recall curves</h2>
+  <img src="figures/roc_curves.png" style="width:100%">
+  <p class="cap">ROC: one curve per seed (bold = seed 42). Dotted diagonal = random guessing.</p>
+  <img src="figures/pr_curves.png" style="width:100%">
+  <p class="cap">Precision-recall: more informative than ROC when classes are imbalanced. AP = average precision.</p>
+  <ul>
+    <li><b>Left:</b> the CBAM and no-attention curves lie on top of each other across all seeds. This is the clearest visual proof that CBAM changes nothing in-dataset.</li>
+    <li><b>Middle:</b> all six esahit curves hug the diagonal. The bold orange curve (no attention, seed 42) dips <i>below</i> it (AUC 0.42), so that model ranks
+      healthy esahit corals as <i>more</i> bleached than bleached ones. This is the seed that made CBAM look like a winner in the first single-seed experiment.</li>
+    <li><b>Right:</b> the esahit-trained model is near-perfect on its own test split but weak on NOAA. Two of its three seeds give almost the same NOAA curve, so it is
+      at least more consistent than the reverse direction.</li>
+  </ul>
+</section>
+
+<!-- =============================================================== 10 CALIBRATION -->
+<section class="page">
+  <div class="kicker">10 · Results</div>
+  <h2>Calibration and score distributions</h2>
+  <p class="sub">Calibration asks: when the model says "90% sure", is it right 90% of the time? This matters if the probabilities are shown to reef managers.</p>
+  <img src="figures/calibration_scores.png" style="width:100%">
+  <ul>
+    <li><b>Left, in-dataset (solid):</b> the curves lie <i>above</i> the diagonal, so the model is <b>under-confident</b>. When it says 65% it is right about 73% of the time.
+      This is the expected side effect of label smoothing 0.1. The reported ECE of 0.056 is mostly this offset. Temperature scaling on validation would remove most of it.</li>
+    <li><b>Left, cross-dataset (dashed):</b> accuracy stays around 50% whatever the confidence. For no attention, its <i>most</i> confident predictions are right only
+      about 36% of the time. Confidence carries no information on the unseen dataset.</li>
+    <li><b>Middle:</b> on NOAA, healthy patches pile up near 0 and bleached near 1. Clean separation.</li>
+    <li><b>Right:</b> on esahit, the two classes' score histograms overlap almost completely and are shifted right (most images get P(bleached) &gt; 0.5).
+      At whole-image scale the features do not separate the classes, so no choice of threshold can fix it (the best possible threshold only reaches balanced accuracy 0.56–0.61).
+      Changing the <i>input scale</i> does help (page 14).</li>
+  </ul>
+</section>
+
+<!-- =============================================================== 11 TRAINING -->
+<section class="page">
+  <div class="kicker">11 · Results</div>
+  <h2>Training curves</h2>
+  <img src="figures/training_curves.png" style="width:100%">
+  <ul>
+    <li><b>NOAA:</b> validation macro-F1 plateaus at about 0.87–0.88 by epoch 10–13. Early stopping fires at epochs 16–29. CBAM and no attention follow the same path,
+      and their training loss curves overlap. There is no sign that CBAM learns faster, slower or differently.</li>
+    <li><b>No overfitting problem:</b> training loss keeps falling slowly while validation F1 stays flat, which is normal. The loss floor (≈0.41) is set by
+      label smoothing and class weights, not by underfitting.</li>
+    <li><b>esahit:</b> validation F1 climbs to 0.97–0.99 on only 215 validation images (155 healthy/bleached). Each image is about 0.6 F1 points, so the jagged
+      curve is mostly sampling noise.</li>
+    <li><b>Epoch 0 takes 80–125 s versus about 28 s later.</b> That is DataLoader worker start-up and file caching on Windows, not a problem.</li>
+  </ul>
+  <div class="box"><p><b>Takeaway:</b> the recipe trains stably and reproducibly. Tuning epochs, learning rate or patience is unlikely to move the in-dataset
+    number by more than about 0.005 AUC. Spend effort on data and evaluation design instead.</p></div>
+</section>
+
+<!-- =============================================================== 12 STATS -->
+<section class="page">
+  <div class="kicker">12 · The attention question</div>
+  <h2>CBAM vs no attention: statistical tests</h2>
+  <p class="sub">Two tests on the <i>same</i> images: McNemar (accuracy at 0.5) and a new paired bootstrap of the AUC difference (2,000 resamples).</p>
+  <img src="figures/cbam_vs_none_delta.png" style="width:100%">
+  <table>
+    <tr><th>Test set</th><th>Seed</th><th class="num">ΔAUC (CBAM − none)</th><th class="num">95% CI</th><th class="num">ΔF1</th><th class="num">McNemar p</th><th>Verdict</th></tr>
+    <tr><td>NOAA test</td><td>42</td><td class="num">+0.001</td><td class="num">−0.002 … +0.004</td><td class="num">+0.001</td><td class="num">1.00</td><td>no difference</td></tr>
+    <tr><td>NOAA test</td><td>7</td><td class="num">−0.006</td><td class="num">−0.010 … −0.002</td><td class="num">−0.008</td><td class="num">0.29</td><td>tiny loss for CBAM</td></tr>
+    <tr><td>NOAA test</td><td>2026</td><td class="num">−0.001</td><td class="num">−0.005 … +0.003</td><td class="num">−0.006</td><td class="num">0.27</td><td>no difference</td></tr>
+    <tr><td>NOAA test</td><td>3-seed ensemble</td><td class="num">−0.001</td><td class="num">−0.003 … +0.002</td><td class="num">−0.005</td><td class="num">—</td><td>no difference</td></tr>
+    <tr><td>esahit</td><td>42</td><td class="num">+0.208</td><td class="num">+0.176 … +0.240</td><td class="num">+0.092</td><td class="num">&lt;0.0001</td><td>CBAM better</td></tr>
+    <tr><td>esahit</td><td>7</td><td class="num">+0.039</td><td class="num">+0.014 … +0.065</td><td class="num">+0.053</td><td class="num">0.14</td><td>small CBAM edge</td></tr>
+    <tr><td>esahit</td><td>2026</td><td class="num">−0.022</td><td class="num">−0.046 … +0.001</td><td class="num">+0.116</td><td class="num">0.048</td><td>mixed</td></tr>
+    <tr><td>esahit</td><td>3-seed ensemble</td><td class="num">+0.091</td><td class="num">+0.072 … +0.109</td><td class="num">+0.098</td><td class="num">—</td><td>CBAM ensemble better</td></tr>
+  </table>
+  <div class="box warn">
+    <p><b>Careful interpretation.</b> Each CI above captures uncertainty from <i>which test images</i> were sampled, but not from <i>which training run</i>
+      was used. The seed-to-seed spread is far larger: ΔAUC ranges from −0.02 to +0.21. Testing across seeds (n = 3 paired differences: mean +0.075, SD 0.12)
+      gives t ≈ 1.1, p ≈ 0.4, which is <b>not significant</b>.</p>
+    <p><b>Fair wording for the report:</b> "CBAM had no measurable effect in-dataset (ΔAUC −0.001, 95% CI −0.003 to 0.002). Cross-dataset, CBAM models were on
+      average less unstable (AUC SD 0.04 vs 0.08) and their 3-seed ensemble was higher (0.59 vs 0.50), but the per-seed effect ranged from −0.02 to +0.21, so
+      more seeds are needed before claiming a benefit." <b>Page 14 adds a decisive check:</b> with test-time tiling, which fixes the scale mismatch, the two
+      are equal on esahit (AUC 0.762 vs 0.772). The cross-dataset "edge" does not survive. To settle it, run 5–10 seeds. Each NOAA run takes about 15 minutes.</p>
+  </div>
+</section>
+
+<!-- =============================================================== 13 MAUI -->
+<section class="page">
+  <div class="kicker">13 · New finding</div>
+  <h2>The NOAA test set is really a Maui test set</h2>
+  <p class="sub">Splitting the test predictions by island (the filename prefix) gives a result that is not visible in the overall numbers.</p>
+  <img src="figures/subgroups.png" style="width:100%">
+  <table>
+    <tr><th>Split</th><th>Site-year groups</th><th>Islands</th><th class="num">Patches</th><th>Note</th></tr>
+    <tr><td>Train</td><td>295 groups</td><td>13 location codes</td><td class="num">6,916</td><td>diverse</td></tr>
+    <tr><td>Val</td><td>62 groups</td><td>11 location codes</td><td class="num">1,369</td><td>diverse</td></tr>
+    <tr><td>Test</td><td><b>1 group</b> (#1940)</td><td><b>Maui (1,939) + Oahu (155)</b></td><td class="num">2,094</td><td>11 site-years from 2019, chained together by duplicate links</td></tr>
+  </table>
+  <ul>
+    <li>The test split is <b>one</b> duplicate-merged component. The pHash and embedding near-duplicate links (the PDF notes many false alarms on plain white patches) chained 11 site-years into a
+      single 2,094-image group, and StratifiedGroupKFold had to put it somewhere whole.</li>
+    <li>On <b>Maui</b> (sites unseen, island seen in training) the model scores AUC 0.96. On the 155 <b>Oahu</b> test patches every model scores <b>0.38–0.46</b>, below
+      chance, for all 6 runs. Oahu has only 14 bleached test patches, so this one number is noisy. But it is consistent across all six runs, and it agrees with the esahit
+      failure: <b>the model does not transfer across locations.</b></li>
+    <li>So "AUC 0.948 on reef sites never seen in training" is true, but those sites are mostly on an island that <i>was</i> seen in training.</li>
+  </ul>
+  <div class="box bad"><p><b>Fix before any publication:</b></p>
+    <ol>
+      <li>Rebuild groups as <i>site-year</i> only, and merge across sites only for exact or pHash duplicates. Drop the embedding-similarity links for NOAA, which
+        were mostly false alarms.</li>
+      <li>Report <b>leave-one-island-out</b> results (train on all islands except one, test on it) or 5-fold GroupKFold by site-year, as mean ± SD over folds. This is
+        also the strongest generalisation evidence the paper can have. It is "cross-domain" <i>inside</i> NOAA, with matching labels and camera protocol.</li>
+    </ol></div>
+</section>
+
+<!-- =============================================================== 14 CROSS -->
+<section class="page">
+  <div class="kicker">14 · Generalisation</div>
+  <h2>Cross-dataset failure and quick fixes</h2>
+  <p class="sub">Can the existing models do better on the unseen dataset <i>without retraining</i>? Four standard tricks were tested on the saved checkpoints.</p>
+  <img src="figures/adaptation_checks.png" style="width:62%">
+<table class="tight"><tr><th rowspan="2">Method (NOAA-trained → all esahit, no labels used)</th><th colspan="3">MobileNetV3 + CBAM</th><th colspan="3">No attention</th></tr>
+<tr><th class="num">AUC (3 seeds)</th><th class="num">AUC, 3-seed ensemble</th><th class="num">Bal. acc</th><th class="num">AUC (3 seeds)</th><th class="num">AUC, ensemble</th><th class="num">Bal. acc</th></tr><tr><td>Baseline (as reported)</td><td class='num'>0.580 ± 0.042</td><td class='num'>0.591</td><td class='num'>0.555</td><td class='num'>0.506 ± 0.082</td><td class='num'>0.501</td><td class='num'>0.507</td></tr><tr><td>AdaBN: re-estimate BatchNorm stats on unlabelled esahit</td><td class='num'>0.587 ± 0.019</td><td class='num'>0.588</td><td class='num'>0.555</td><td class='num'>0.621 ± 0.022</td><td class='num'>0.623</td><td class='num'>0.576</td></tr><tr><td><b>Tile test: split each photo into 2×2 crops, average P(bleached)</b></td><td class='num'><b>0.762 ± 0.032</b></td><td class='num'>0.777</td><td class='num'>0.667</td><td class='num'><b>0.772 ± 0.023</b></td><td class='num'>0.782</td><td class='num'>0.692</td></tr><tr><td>AdaBN + tiles</td><td class='num'>0.684 ± 0.006</td><td class='num'>0.689</td><td class='num'>0.626</td><td class='num'>0.667 ± 0.005</td><td class='num'>0.670</td><td class='num'>0.610</td></tr></table>
+<p class="small">Reverse direction (esahit-trained → all NOAA): baseline AUC 0.630 ± 0.056; AdaBN 0.600 ± 0.016, which does not help.
+Sanity check: re-running the saved models on NOAA test reproduced the reported AUCs exactly (0.948 / 0.950).</p>
+<div class="box good"><p><b>Key new result: much of the "cross-dataset failure" is a scale mismatch.</b> NOAA patches are close-ups (224 px around one point). esahit photos are
+whole scenes squeezed into 224 px. Cutting each esahit photo into 4 tiles brings it closer to NOAA's scale, and AUC jumps from <b>0.58 → 0.77</b> (CBAM) and <b>0.51 → 0.77</b> (no attention),
+without retraining and with every seed agreeing (SD ≈ 0.02). Once scale is matched, <b>CBAM and no attention are equal</b> (0.762 vs 0.772). So the earlier CBAM "advantage" on esahit was
+CBAM coping slightly less badly with the wrong scale, not better coral recognition.</p></div>
+<p class="small"><b>Caveats:</b> 2×2 was the only tiling tried, chosen in advance and not tuned on esahit. 3×3 or multi-scale tiling may do better and should be chosen on a target
+validation split. AdaBN statistics were estimated on whole images, so "AdaBN + tiles" mixes scales and is not a fair test of the combination. Tiling is test-time only, uses no
+labels, and is a legitimate deployable step: field photos would be tiled the same way.</p>
+  <h3>Why the gap is so large</h3>
+  <ul>
+    <li><b>Scale (now shown to be the biggest factor):</b> a NOAA patch is a small crop around one annotated point of a survey photo; an esahit photo usually shows a whole colony or reef scene. The model learned features at patch scale.
+      Tiling recovers about 0.2 AUC.</li>
+    <li><b>Different kinds of image:</b> esahit photos are mostly web-sourced, often rotated with black borders. Sharpness differs by about 9×, colourfulness by about 3×,
+      and the red/blue ratio is inverted (EDA, PDF page 2).</li>
+    <li><b>Different label meaning:</b> NOAA "CORAL_BL" is a point annotation of bleached tissue. esahit "unhealthy" is an image-level label that may include
+      partially bleached, diseased or pale-but-healthy colonies.</li>
+    <li><b>Brightness shortcut:</b> the XAI shows the model learned "pale = bleached". Pastel healthy corals in esahit trigger it, and blue casts hide it.</li>
+  </ul>
+  <div class="box"><p><b>What this means for the project:</b> a better classifier head will not reach the "generalised across datasets" objective. Matching
+    scale (tiling, multi-scale training) already works. Next to test: multi-source training, colour normalisation (where Role A's preprocessing can earn its place) and AdaBN on tiles.</p></div>
+</section>
+
+<!-- =============================================================== 15 LEAK -->
+<section class="page">
+  <div class="kicker">15 · Data quality</div>
+  <h2>Data leakage check on esahit</h2>
+  <p class="sub">For every test image, the most similar training image was found with ImageNet ResNet50 features. The search was made invariant to rotation and
+    flipping (8 versions of each test image), because esahit contains rotated copies.</p>
+  <table><tr><th>Test set</th><th class="num">Test images</th><th class="num">Near-copy in train (similarity ≥ 0.95)</th><th class="num">…with the same label</th><th class="num">Similar (≥ 0.90)</th><th class="num">…same label</th></tr>
+<tr><td>esahit test</td><td class="num">215</td><td class="num"><b>8.8%</b> (19 images)</td><td class="num">100%</td><td class="num">39.1%</td><td class="num">93%</td></tr>
+<tr><td>NOAA test</td><td class="num">2,094</td><td class="num">1.9%</td><td class="num">62%</td><td class="num">29.8%</td><td class="num">68%</td></tr></table>
+<ul><li><b>esahit has real leakage.</b> The top matches are the same photograph rotated or mirrored, and they sit at <i>neighbouring IDs</i> (test <code>healthy_hbd_196</code> ↔ train
+<code>healthy_hbd_195</code>, 439 ↔ 440, 204 ↔ 205). The original HBD dataset stored augmented copies next to each other, and the duplicate detector (pHash + embedding without rotation) missed them.
+All 19 near-copies share the label, so they make the test easier.</li>
+<li><b>NOAA looks clean.</b> Its "near-copies" agree on the label only 62% of the time, roughly what you would expect from look-alike textures. These are false matches, not leaks, consistent with
+the PDF's note about plain white patches.</li>
+<li><b>Fix:</b> group esahit by <i>rotation-invariant</i> similarity (this script's method, threshold ≈ 0.95) plus neighbouring-ID runs, then re-split. Expect the esahit in-dataset AUC to drop
+somewhat from 0.996. Report the corrected number.</li></ul>
+  <img src="figures/leak_similarity_hist.png" style="width:72%">
+  <p class="cap">Similarity of each test image to its closest training image. A mass near 1.0 means near-copies.</p>
+  <img src="figures/esahit_leak_examples.png" style="width:100%">
+  <p class="cap">The six esahit test images most similar to a training image (top = test, bottom = its nearest training image).</p>
+</section>
+
+<!-- =============================================================== 16 XAI -->
+<section class="page">
+  <div class="kicker">16 · Explainability</div>
+  <h2>XAI review</h2>
+  <p class="sub"><code>xai/explain.py</code> is good work: three CAM methods, a randomisation sanity check and deletion/insertion faithfulness, all in one script.
+    The issues below concern how much the current numbers can support.</p>
+  <table>
+    <tr><th style="width:28%">Current result</th><th>Assessment</th></tr>
+    <tr><td>Sanity check: Grad-CAM passes (ρ −0.04 NOAA, 0.25 esahit); Grad-CAM++ and Score-CAM fail (0.84–0.92)</td>
+      <td>Correct conclusion: use Grad-CAM. But only the last 3 head modules are randomised. Adebayo et al. (2018) randomise <i>cascading</i> layers down the backbone.
+        Add 2–3 cascade levels (head, last stage, last two stages) to make the check convincing.</td></tr>
+    <tr><td>Deletion ≈ insertion ≈ 0.5 for all methods</td>
+      <td>As run, the faithfulness test is inconclusive. Half of the 16 images per run are wrong predictions with confidence of about 0.5–0.6, and their curves are flat by construction.
+        Re-run on ≥100 confident, correct predictions per class, and compare against a <b>random heatmap baseline</b> (the missing reference point).</td></tr>
+    <tr><td>Grad-CAM on the 7×7 map</td>
+      <td>One heatmap cell covers 32×32 pixels, which is coarse for branch-level bleaching. Also show Grad-CAM at the 14×14 stage (<code>backbone.blocks.4</code>), or use
+        layer-wise Grad-CAM for sharper maps.</td></tr>
+    <tr><td>"Model reads pale = bleached"</td>
+      <td>A good qualitative finding. Make it quantitative: correlate P(bleached) with mean brightness or colourfulness per image, on both datasets. A plot like that
+        would be strong evidence of the shortcut.</td></tr>
+    <tr><td>CBAM spatial maps "broad, centre-heavy"</td>
+      <td>Quantify it: compute the attention mass in the central 3×3 cells vs a uniform 9/49 = 18%. This directly tests the centre-point hypothesis.</td></tr>
+    <tr><td>Only seed 42, raw images, MobileNetV3</td>
+      <td>The deck promises raw vs. enhanced and in- vs. cross-dataset comparisons. Plan the XAI grid as {model} × {raw, best enhancement} × {NOAA, esahit}.</td></tr>
+  </table>
+  <div class="box"><p><b>Strongest XAI contribution available:</b> coral masks for about 150 test images from each dataset. With masks, "energy-in-mask" and the
+    pointing game give a <i>number</i> for "does the model look at coral?", which is exactly gap G3 in the deck. The code already supports <code>--masks</code>.</p></div>
+</section>
+
+<!-- =============================================================== 17 EFFICIENCY -->
+<section class="page">
+  <div class="kicker">17 · Efficiency</div>
+  <h2>Model size and speed (corrected)</h2>
+  <p class="sub">The benchmark counts every parameter in the model, including MobileNetV3's <code>conv_head</code>, which the forward pass never touches. It was
+    verified by running a backward pass: those 1,230,080 parameters receive no gradient.</p>
+  <table>
+    <tr><th>Model</th><th class="num">Reported params</th><th class="num">Actually used</th><th class="num">Size (fp32)</th><th class="num">GFLOPs</th><th class="num">CPU ms</th><th class="num">GPU ms</th></tr>
+    <tr><td>MobileNetV3, no attention</td><td class="num">4.21 M</td><td class="num"><b>2.98 M</b></td><td class="num">11.4 MB</td><td class="num">0.21</td><td class="num">22.8</td><td class="num">12.6</td></tr>
+    <tr><td>MobileNetV3 + CBAM</td><td class="num">4.32 M</td><td class="num"><b>3.09 M</b></td><td class="num">11.8 MB</td><td class="num">0.21</td><td class="num">23.5–27.3</td><td class="num">15.9–16.6</td></tr>
+    <tr><td>ResNet50, no attention</td><td class="num">23.52 M</td><td class="num">23.52 M</td><td class="num">89.7 MB</td><td class="num">4.09</td><td class="num">93.6</td><td class="num">16.7</td></tr>
+    <tr><td>ResNet50 + CBAM (head)</td><td class="num">24.04 M</td><td class="num">24.04 M</td><td class="num">91.7 MB</td><td class="num">4.09</td><td class="num">97.2</td><td class="num">15.3</td></tr>
+  </table>
+  <ul>
+    <li>Corrected claim: MobileNetV3 + CBAM is <b>7.8× smaller</b> (not 5.6×) than ResNet50 + CBAM, needs 19× fewer FLOPs, and is about 4× faster on CPU.</li>
+    <li>CBAM adds 0.115 M parameters (+3.9%) and 0.7–4.5 ms on CPU. Two measurements of the same model gave 23.5 and 27.3 ms. Benchmark noise is larger than the
+      CBAM cost, so repeat the latency measurement more times and report the median.</li>
+    <li>Fix: in <code>benchmark.py</code>, count only parameters used in <code>forward</code>, or create the model with
+      <code>timm.create_model(..., num_classes=0, global_pool="")</code> and then <code>del backbone.conv_head</code>.</li>
+    <li>Report the exact hardware with every latency figure (CPU model, threads, batch size 1, fp32).</li>
+  </ul>
+  <div class="box good"><p><b>The lightweight claim (G4) holds</b>, and it gets stronger after the correction. A 3 M-parameter, 12 MB model running at about 23 ms per image on a laptop CPU is
+    realistic for field use on a tablet or edge device.</p></div>
+</section>
+
+<!-- =============================================================== 18 PUBLISHABLE -->
+<section class="page">
+  <div class="kicker">18 · Assessment</div>
+  <h2>Is it publishable?</h2>
+  <div class="grid2">
+    <div class="box good"><p><b>Strengths already in hand</b></p>
+      <ul>
+        <li>Leak-free evaluation: finding that NOAA's official split leaks 236 site-year groups is itself a useful contribution.</li>
+        <li>Duplicate audit of a public dataset (esahit ≈6% duplicates, including label conflicts).</li>
+        <li>Multi-seed reporting with CIs and paired tests, which many coral papers lack.</li>
+        <li>Honest cross-dataset evaluation in both directions (gap G5), plus a first positive "what helps" result: scale matching by tiling, 0.58 → 0.77 AUC.</li>
+        <li>Lightweight model with measured latency (gap G4).</li>
+        <li>XAI with sanity checks, which most applied papers skip.</li>
+      </ul></div>
+    <div class="box bad"><p><b>What blocks publication now</b></p>
+      <ul>
+        <li>The title claims (enhancement, attention) are <b>not supported</b>: there are no enhancement results in the repo and CBAM has no effect.</li>
+        <li>No baseline comparison: ResNet50 is missing, and there are no other published coral models on the same split.</li>
+        <li>The test set is one island (93% Maui), and cross-dataset is near chance.</li>
+        <li>3 seeds are too few to resolve the cross-dataset effects.</li>
+        <li>The esahit in-dataset score is inflated by near-copies: 8.8% of its test images are rotated copies of training images (page 15).</li>
+        <li>The XAI faithfulness numbers are inconclusive.</li>
+      </ul></div>
+  </div>
+  <h3>Two realistic paper framings</h3>
+  <table>
+    <tr><th style="width:22%">Framing</th><th>Core claim</th><th style="width:25%">Needs</th></tr>
+    <tr><td><b>A. Benchmark / "lessons learned"</b> (recommended)</td>
+      <td>"Under leak-free, location-held-out evaluation, coral bleaching classifiers that score AUC 0.95 in-dataset fall to near chance across datasets and islands.
+        Attention does not close the gap; matching image scale (test-time tiling, +0.19 AUC) does most of the work [then: enhancement, multi-source training]. XAI shows a brightness shortcut."</td>
+      <td>ResNet50, 3–4 enhancement methods, leave-one-island-out, ≥5 seeds. A method that measurably helps now exists (tiling); develop it further: multi-scale training, tile size chosen on validation.</td></tr>
+    <tr><td><b>B. Method paper</b> (harder)</td>
+      <td>"Our lightweight attention + enhancement pipeline generalises better."</td>
+      <td>A real, significant cross-domain gain, which the data does not yet show.</td></tr>
+  </table>
+  <p><b>Venue level:</b> framing A, with the fixes on the next page, fits an IEEE conference (OCEANS, an ICIP/ICASSP workshop, regional IEEE conferences) or an applied
+    journal such as <i>Ecological Informatics</i> or <i>Remote Sensing in Ecology and Conservation</i>. Negative results presented with sound methods are publishable
+    there. Avoid claiming a new state of the art: in-dataset accuracy of 88.5% is in line with the literature (83–88% in [2], [13]), but those papers use different and
+    leakier splits, so the numbers are not directly comparable. Say exactly that in the paper.</p>
+</section>
+
+<!-- =============================================================== 19 NEXT -->
+<section class="page">
+  <div class="kicker">19 · Plan</div>
+  <h2>Next steps, in priority order</h2>
+  <table>
+    <tr><th style="width:4%">#</th><th style="width:30%">Task</th><th style="width:12%">Who</th><th style="width:10%">Effort</th><th>Why</th></tr>
+    <tr><td>1</td><td><b>Fix the NOAA test design</b>: site-year groups without embedding-based merges; leave-one-island-out or 5-fold GroupKFold</td><td>Lead</td><td>½ day + reruns</td>
+      <td>Every later number depends on it. Do it before running more experiments.</td></tr>
+    <tr><td>2</td><td><b>ResNet50 baseline</b> with the identical recipe (± CBAM), same seeds</td><td>Role B</td><td>1–2 days</td>
+      <td>A paper needs a baseline. Share <code>MobileNet/train.py</code> with <code>--backbone resnet50</code>, which already works.</td></tr>
+    <tr><td>3</td><td><b>Integrate preprocessing</b>: wb, CLAHE, wb+CLAHE, fusion (Ancuti) → <code>data/enhanced/&lt;method&gt;/</code>, then train with <code>--variant</code></td><td>Role A</td><td>2–3 days</td>
+      <td>This is the project title. Apply the same enhancement to train and test. Report both directions.</td></tr>
+    <tr><td>4</td><td><b>Complete the ablation grid</b>: none / SE / CBAM-head / residual multi-stage CBAM, both directions, ≥5 seeds</td><td>Lead</td><td>≈1 day of GPU</td>
+      <td>Settles the attention question with proper statistics (page 6).</td></tr>
+    <tr><td>5</td><td><b>Domain generalisation experiments</b>: tiling (2×2 / 3×3 / multi-scale, chosen on a target validation split), multi-scale training crops, multi-source training, colour normalisation, AdaBN on tiles</td><td>Lead</td><td>2 days</td>
+      <td>Gives the paper a "what actually helps" result (page 14 shows the starting point).</td></tr>
+    <tr><td>6</td><td><b>Fix esahit leakage</b>: group near-copies (rotation-invariant) before splitting; re-run the esahit in-dataset test</td><td>Lead</td><td>½ day</td>
+      <td>Otherwise reviewers will discount the 0.996.</td></tr>
+    <tr><td>7</td><td><b>XAI upgrades</b>: cascading randomisation, confident-correct deletion/insertion with a random baseline, brightness-shortcut plot, ~150 coral masks</td><td>Lead + all</td><td>2–3 days</td>
+      <td>Turns the XAI pictures into measurable evidence (gap G3).</td></tr>
+    <tr><td>8</td><td><b>Small fixes</b>: parameter count, temperature scaling, latency median with hardware, centre-preserving crop</td><td>Lead</td><td>2 hours</td>
+      <td>Correctness of the reported numbers.</td></tr>
+    <tr><td>9</td><td><b>Choose an operating threshold on validation</b> for high recall of bleaching</td><td>Lead</td><td>1 hour</td>
+      <td>For monitoring, missed bleaching costs more than false alarms.</td></tr>
+    <tr><td>10</td><td><b>Write-up</b>: framing A, with a results table template (model × attention × enhancement × direction × fold)</td><td>All</td><td>ongoing</td>
+      <td>Fixing the table up front keeps all three roles' outputs compatible.</td></tr>
+  </table>
+  <div class="box"><p><b>Suggested order:</b> 1 → 8 → 2 + 3 (other roles, in parallel) → 4 → 5 → 6 → 7, re-running everything on the fixed split. At about 15 minutes per NOAA run,
+    the attention grid (4 × 2 × 5) is about 10 GPU-hours and enhancement (4 × 3) about 3 hours. Both can run overnight.</p></div>
+</section>
+
+<!-- =============================================================== 20 APPENDIX -->
+<section class="page">
+  <div class="kicker">20 · Appendix</div>
+  <h2>Per-seed numbers and how to reproduce</h2>
+  <table style='font-size:8.2pt'><tr><th>Configuration</th><th class='num'>Seed</th><th class='num'>n</th><th class='num'>Acc</th><th class='num'>Prec</th><th class='num'>Recall</th><th class='num'>Spec</th><th class='num'>F1</th><th class='num'>AUC</th><th class='num'>PR-AUC</th></tr><tr><td>CBAM: NOAA -> NOAA test</td><td class='num'>42</td><td class='num'>2,094</td><td class='num'>0.887</td><td class='num'>0.852</td><td class='num'>0.891</td><td class='num'>0.884</td><td class='num'>0.871</td><td class='num'>0.951</td><td class='num'>0.941</td></tr><tr><td>CBAM: NOAA -> NOAA test</td><td class='num'>7</td><td class='num'>2,094</td><td class='num'>0.881</td><td class='num'>0.862</td><td class='num'>0.858</td><td class='num'>0.897</td><td class='num'>0.860</td><td class='num'>0.944</td><td class='num'>0.931</td></tr><tr><td>CBAM: NOAA -> NOAA test</td><td class='num'>2026</td><td class='num'>2,094</td><td class='num'>0.886</td><td class='num'>0.859</td><td class='num'>0.878</td><td class='num'>0.892</td><td class='num'>0.869</td><td class='num'>0.950</td><td class='num'>0.941</td></tr><tr><td>No attention: NOAA -> NOAA test</td><td class='num'>42</td><td class='num'>2,094</td><td class='num'>0.886</td><td class='num'>0.853</td><td class='num'>0.887</td><td class='num'>0.886</td><td class='num'>0.870</td><td class='num'>0.950</td><td class='num'>0.940</td></tr><tr><td>No attention: NOAA -> NOAA test</td><td class='num'>7</td><td class='num'>2,094</td><td class='num'>0.886</td><td class='num'>0.859</td><td class='num'>0.877</td><td class='num'>0.892</td><td class='num'>0.868</td><td class='num'>0.950</td><td class='num'>0.941</td></tr><tr><td>No attention: NOAA -> NOAA test</td><td class='num'>2026</td><td class='num'>2,094</td><td class='num'>0.892</td><td class='num'>0.866</td><td class='num'>0.884</td><td class='num'>0.897</td><td class='num'>0.875</td><td class='num'>0.951</td><td class='num'>0.940</td></tr><tr><td>CBAM: NOAA -> esahit (unseen)</td><td class='num'>42</td><td class='num'>1,080</td><td class='num'>0.562</td><td class='num'>0.501</td><td class='num'>0.724</td><td class='num'>0.435</td><td class='num'>0.593</td><td class='num'>0.628</td><td class='num'>0.543</td></tr><tr><td>CBAM: NOAA -> esahit (unseen)</td><td class='num'>7</td><td class='num'>1,080</td><td class='num'>0.531</td><td class='num'>0.476</td><td class='num'>0.674</td><td class='num'>0.418</td><td class='num'>0.558</td><td class='num'>0.554</td><td class='num'>0.477</td></tr><tr><td>CBAM: NOAA -> esahit (unseen)</td><td class='num'>2026</td><td class='num'>1,080</td><td class='num'>0.524</td><td class='num'>0.472</td><td class='num'>0.680</td><td class='num'>0.402</td><td class='num'>0.557</td><td class='num'>0.559</td><td class='num'>0.476</td></tr><tr><td>No attention: NOAA -> esahit (unseen)</td><td class='num'>42</td><td class='num'>1,080</td><td class='num'>0.442</td><td class='num'>0.413</td><td class='num'>0.636</td><td class='num'>0.289</td><td class='num'>0.500</td><td class='num'>0.420</td><td class='num'>0.370</td></tr><tr><td>No attention: NOAA -> esahit (unseen)</td><td class='num'>7</td><td class='num'>1,080</td><td class='num'>0.508</td><td class='num'>0.453</td><td class='num'>0.571</td><td class='num'>0.460</td><td class='num'>0.505</td><td class='num'>0.515</td><td class='num'>0.448</td></tr><tr><td>No attention: NOAA -> esahit (unseen)</td><td class='num'>2026</td><td class='num'>1,080</td><td class='num'>0.559</td><td class='num'>0.499</td><td class='num'>0.396</td><td class='num'>0.688</td><td class='num'>0.441</td><td class='num'>0.581</td><td class='num'>0.487</td></tr><tr><td>CBAM: esahit -> esahit test</td><td class='num'>42</td><td class='num'>155</td><td class='num'>0.961</td><td class='num'>0.919</td><td class='num'>1.000</td><td class='num'>0.931</td><td class='num'>0.958</td><td class='num'>0.996</td><td class='num'>0.995</td></tr><tr><td>CBAM: esahit -> esahit test</td><td class='num'>7</td><td class='num'>155</td><td class='num'>0.974</td><td class='num'>0.971</td><td class='num'>0.971</td><td class='num'>0.977</td><td class='num'>0.971</td><td class='num'>0.997</td><td class='num'>0.996</td></tr><tr><td>CBAM: esahit -> esahit test</td><td class='num'>2026</td><td class='num'>155</td><td class='num'>0.968</td><td class='num'>0.932</td><td class='num'>1.000</td><td class='num'>0.943</td><td class='num'>0.965</td><td class='num'>0.995</td><td class='num'>0.994</td></tr><tr><td>CBAM: esahit -> NOAA (unseen)</td><td class='num'>42</td><td class='num'>10,379</td><td class='num'>0.556</td><td class='num'>0.423</td><td class='num'>0.486</td><td class='num'>0.598</td><td class='num'>0.452</td><td class='num'>0.566</td><td class='num'>0.442</td></tr><tr><td>CBAM: esahit -> NOAA (unseen)</td><td class='num'>7</td><td class='num'>10,379</td><td class='num'>0.640</td><td class='num'>0.525</td><td class='num'>0.491</td><td class='num'>0.731</td><td class='num'>0.508</td><td class='num'>0.662</td><td class='num'>0.550</td></tr><tr><td>CBAM: esahit -> NOAA (unseen)</td><td class='num'>2026</td><td class='num'>10,379</td><td class='num'>0.602</td><td class='num'>0.480</td><td class='num'>0.665</td><td class='num'>0.564</td><td class='num'>0.558</td><td class='num'>0.664</td><td class='num'>0.562</td></tr></table>
+  <h3>Reproduce this review</h3>
+<pre>conda activate coral
+python reports/review_2026-12-13/analyze.py          # figures + tables from saved predictions (CPU, ~1 min)
+python reports/review_2026-12-13/analyze.py --gpu    # + AdaBN / tiles / CBAM activity / leakage (GPU, ~15 min)</pre>
+  <p class="small">Outputs: <code>reports/review_2026-12-13/figures/</code> and <code>tables/</code>. Inference only; no checkpoints or repo code were modified.</p>
+  <h3>Glossary</h3>
+  <table class="tight">
+    <tr><td style="width:18%"><b>ROC-AUC</b></td><td>The probability that a random bleached image gets a higher bleached-score than a random healthy one. 0.5 = guessing, 1.0 = perfect. Does not depend on the threshold.</td></tr>
+    <tr><td><b>PR-AUC (AP)</b></td><td>The area under the precision-recall curve. The baseline equals the share of bleached images, not 0.5.</td></tr>
+    <tr><td><b>F1</b></td><td>The harmonic mean of precision and recall for the bleached class, at threshold 0.5.</td></tr>
+    <tr><td><b>Balanced accuracy</b></td><td>(recall + specificity) / 2. Not fooled by class imbalance.</td></tr>
+    <tr><td><b>ECE</b></td><td>Expected calibration error: the average gap between stated confidence and actual accuracy.</td></tr>
+    <tr><td><b>McNemar</b></td><td>A paired test: do two models make different <i>numbers</i> of errors on the same images?</td></tr>
+    <tr><td><b>AdaBN</b></td><td>Re-estimating BatchNorm statistics on unlabelled target-domain images. A free, label-free domain adaptation step.</td></tr>
+    <tr><td><b>Leave-one-island-out</b></td><td>Train on all islands except one, test on the held-out island, and repeat for each island.</td></tr>
+  </table>
+</section>
+
+</body>
+</html>

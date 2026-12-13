@@ -1,0 +1,8 @@
+# never line-ending-convert binary files
+*.pdf binary
+*.pptx binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.npy binary
+*.pt binary

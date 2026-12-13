@@ -1,0 +1,5 @@
+dataset,threshold,test_n,frac_with_near_copy_in_train,of_which_same_label
+esahit,0.9,215,0.3907,0.9286
+esahit,0.95,215,0.0884,1.0
+noaa,0.9,2094,0.2985,0.6752
+noaa,0.95,2094,0.0186,0.6154

@@ -1,0 +1,7 @@
+seed,test_on,cbam_right_none_wrong,cbam_wrong_none_right,p_value,verdict
+7,noaa_test,40,51,0.29451,no real difference
+7,esahit_all,131,107,0.136,no real difference
+42,noaa_test,50,49,1.0,no real difference
+42,esahit_all,220,90,0.0,real difference
+2026,noaa_test,35,46,0.26652,no real difference
+2026,esahit_all,156,194,0.04796,real difference

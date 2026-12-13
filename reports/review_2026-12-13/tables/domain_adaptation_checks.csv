@@ -1,0 +1,45 @@
+attention,seed,test,method,auc,f1,bal_acc
+cbam,42,esahit_all,baseline (as reported),0.6285,0.5926,0.5795
+cbam,42,esahit_all,tile test 2x2,0.7707,0.6763,0.6541
+cbam,42,esahit_all,AdaBN (target BN stats),0.5736,0.5041,0.5511
+cbam,42,esahit_all,AdaBN + tile 2x2,0.6903,0.5888,0.6281
+cbam,42,noaa_test,baseline (re-run check),0.9508,0.8707,0.8873
+cbam,7,esahit_all,baseline (as reported),0.554,0.5572,0.5457
+cbam,7,esahit_all,tile test 2x2,0.7893,0.6931,0.6938
+cbam,7,esahit_all,AdaBN (target BN stats),0.6089,0.5038,0.5631
+cbam,7,esahit_all,AdaBN + tile 2x2,0.6791,0.6082,0.625
+cbam,7,noaa_test,baseline (re-run check),0.9441,0.8602,0.8778
+cbam,2026,esahit_all,baseline (as reported),0.5588,0.5561,0.5406
+cbam,2026,esahit_all,tile test 2x2,0.7267,0.6523,0.6542
+cbam,2026,esahit_all,AdaBN (target BN stats),0.5775,0.4995,0.5522
+cbam,2026,esahit_all,AdaBN + tile 2x2,0.6816,0.5942,0.6262
+cbam,2026,noaa_test,baseline (re-run check),0.9501,0.8687,0.8853
+cbam,ensemble,esahit_all,baseline (as reported),0.5912,0.584,0.5634
+cbam,ensemble,esahit_all,tile test 2x2,0.7771,0.6863,0.6772
+cbam,ensemble,esahit_all,AdaBN (target BN stats),0.5884,0.5139,0.5596
+cbam,ensemble,esahit_all,AdaBN + tile 2x2,0.6885,0.6117,0.6391
+none,42,esahit_all,baseline (as reported),0.4198,0.5012,0.4627
+none,42,esahit_all,tile test 2x2,0.7529,0.6775,0.67
+none,42,esahit_all,AdaBN (target BN stats),0.6011,0.5206,0.5647
+none,42,esahit_all,AdaBN + tile 2x2,0.6706,0.5789,0.6134
+none,42,noaa_test,baseline (re-run check),0.9499,0.8692,0.8859
+none,7,esahit_all,baseline (as reported),0.5158,0.507,0.5169
+none,7,esahit_all,tile test 2x2,0.7974,0.7077,0.7091
+none,7,esahit_all,AdaBN (target BN stats),0.6448,0.5434,0.5902
+none,7,esahit_all,AdaBN + tile 2x2,0.6687,0.5162,0.6081
+none,7,noaa_test,baseline (re-run check),0.9502,0.8684,0.8851
+none,2026,esahit_all,baseline (as reported),0.5822,0.4426,0.5419
+none,2026,esahit_all,tile test 2x2,0.7647,0.6466,0.6962
+none,2026,esahit_all,AdaBN (target BN stats),0.6158,0.5216,0.574
+none,2026,esahit_all,AdaBN + tile 2x2,0.6612,0.5545,0.6094
+none,2026,noaa_test,baseline (re-run check),0.951,0.8753,0.8912
+none,ensemble,esahit_all,baseline (as reported),0.5009,0.4869,0.4985
+none,ensemble,esahit_all,tile test 2x2,0.7822,0.6987,0.7086
+none,ensemble,esahit_all,AdaBN (target BN stats),0.6232,0.5304,0.5795
+none,ensemble,esahit_all,AdaBN + tile 2x2,0.6696,0.563,0.6209
+cbam (esahit-trained),42,noaa_all,baseline (as reported),0.5655,0.4518,0.5423
+cbam (esahit-trained),42,noaa_all,AdaBN (target BN stats),0.5862,0.4815,0.5602
+cbam (esahit-trained),7,noaa_all,baseline (as reported),0.6618,0.508,0.6113
+cbam (esahit-trained),7,noaa_all,AdaBN (target BN stats),0.5968,0.4925,0.5708
+cbam (esahit-trained),2026,noaa_all,baseline (as reported),0.6635,0.5578,0.6147
+cbam (esahit-trained),2026,noaa_all,AdaBN (target BN stats),0.6173,0.5054,0.5816

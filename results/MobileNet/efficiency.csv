@@ -1,0 +1,6 @@
+model,params_M,size_MB,GFLOPs,cpu_ms,gpu_ms
+mbv3_cbam_raw_noaa_s42,4.32,16.5,0.21,23.5,15.88
+mobilenetv3_large_100_none,4.21,16.0,0.21,22.8,12.55
+mobilenetv3_large_100_cbam,4.32,16.5,0.21,27.3,16.61
+resnet50_none,23.52,89.7,4.09,93.6,16.67
+resnet50_cbam,24.04,91.7,4.09,97.2,15.34

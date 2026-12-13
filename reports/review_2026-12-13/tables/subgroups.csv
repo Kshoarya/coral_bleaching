@@ -1,0 +1,19 @@
+config,group,n,bleached_pct,auc_mean,auc_sd,f1_mean
+CBAM: NOAA -> NOAA test,NOAA-MAI,1939,0.455,0.956,0.004,0.88
+CBAM: NOAA -> NOAA test,NOAA-OAH,155,0.09,0.396,0.018,0.044
+CBAM: NOAA -> esahit (unseen),esahit-BU,232,0.509,0.649,0.056,0.678
+CBAM: NOAA -> esahit (unseen),esahit-HBD,848,0.421,0.556,0.032,0.535
+CBAM: esahit -> NOAA (unseen),NOAA-FFS,121,0.132,0.637,0.033,0.267
+CBAM: esahit -> NOAA (unseen),NOAA-KAW,104,0.663,0.524,0.06,0.601
+CBAM: esahit -> NOAA (unseen),NOAA-KUR,541,0.383,0.585,0.039,0.367
+CBAM: esahit -> NOAA (unseen),NOAA-LAE,921,0.743,0.533,0.06,0.775
+CBAM: esahit -> NOAA (unseen),NOAA-LAN,1110,0.262,0.562,0.058,0.325
+CBAM: esahit -> NOAA (unseen),NOAA-LIS,463,0.117,0.566,0.045,0.233
+CBAM: esahit -> NOAA (unseen),NOAA-MAI,5426,0.392,0.608,0.072,0.491
+CBAM: esahit -> NOAA (unseen),NOAA-OAH,1456,0.32,0.634,0.047,0.461
+CBAM: esahit -> esahit test,esahit-BU,35,0.543,0.993,0.009,0.966
+CBAM: esahit -> esahit test,esahit-HBD,120,0.408,0.998,0.001,0.964
+No attention: NOAA -> NOAA test,NOAA-MAI,1939,0.455,0.957,0.001,0.884
+No attention: NOAA -> NOAA test,NOAA-OAH,155,0.09,0.438,0.035,0.068
+No attention: NOAA -> esahit (unseen),esahit-BU,232,0.509,0.636,0.068,0.645
+No attention: NOAA -> esahit (unseen),esahit-HBD,848,0.421,0.465,0.082,0.427
