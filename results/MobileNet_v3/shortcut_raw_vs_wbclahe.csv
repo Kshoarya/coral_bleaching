@@ -1,0 +1,5 @@
+variant,true_class,spearman,score_darkest,score_brightest
+raw,truly HEALTHY,0.357,0.137,0.424
+raw,truly BLEACHED,0.482,0.488,0.922
+wbclahe,truly HEALTHY,0.303,0.146,0.423
+wbclahe,truly BLEACHED,0.478,0.48,0.911

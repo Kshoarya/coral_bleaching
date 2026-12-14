@@ -1,0 +1,193 @@
+level,method,path,spearman
+head,gradcam,data/raw/noaa/val/CORAL/MAI-B4010_2019_03_22068.PNG,0.19571296005637578
+head,gradcam,data/raw/noaa/train/CORAL/MAI-B4033_2019_03_26868.PNG,0.1344363676453088
+head,gradcam,data/raw/noaa/train/CORAL/MAI-B4037_2019_20_28592.PNG,0.12115069424249153
+head,gradcam,data/raw/noaa/train/CORAL/OAH-B005_2019_18_30238.PNG,-0.21729350297113204
+head,gradcam,data/raw/noaa/train/CORAL/MAI-B4005_2019_25_20783.PNG,0.42494151382452944
+head,gradcam,data/raw/noaa/train/CORAL/MAI-B2488_2019_27_17046.PNG,-0.18797188138332926
+head,gradcam,data/raw/noaa/train/CORAL/MAI-B2488_2019_13_16661.PNG,-0.19850240331178556
+head,gradcam,data/raw/noaa/train/CORAL/MAI-B4005_2019_17_20623.PNG,-0.1932522832402794
+head,gradcam,data/raw/noaa/val/CORAL_BL/MAI-B4037_2019_11_28383.PNG,-0.07325606763154549
+head,gradcam,data/raw/noaa/test/CORAL_BL/MAI-B2488_2019_03_16392.PNG,0.2662603910258173
+head,gradcam,data/raw/noaa/train/CORAL_BL/MAI-B4037_2019_27_28779.PNG,0.25426821443728304
+head,gradcam,data/raw/noaa/test/CORAL_BL/MAI-B4037_2019_03_28109.PNG,-0.17338292382947665
+head,gradcam,data/raw/noaa/train/CORAL_BL/MAI-B2519_2019_14_17561.PNG,-0.06253958396310796
+head,gradcam,data/raw/noaa/train/CORAL_BL/MAI-B4037_2019_19_28574.PNG,-0.10571778777289456
+head,gradcam,data/raw/noaa/train/CORAL_BL/OAH-B005_2019_27_30324.PNG,0.09883268211030471
+head,gradcam,data/raw/noaa/val/CORAL_BL/MAI-B4037_2019_18_28535.PNG,0.3351090895293246
+head,gradcam++,data/raw/noaa/val/CORAL/MAI-B4010_2019_03_22068.PNG,0.857817067165382
+head,gradcam++,data/raw/noaa/train/CORAL/MAI-B4033_2019_03_26868.PNG,0.8838039567530815
+head,gradcam++,data/raw/noaa/train/CORAL/MAI-B4037_2019_20_28592.PNG,0.9262636927161143
+head,gradcam++,data/raw/noaa/train/CORAL/OAH-B005_2019_18_30238.PNG,0.8436578178810282
+head,gradcam++,data/raw/noaa/train/CORAL/MAI-B4005_2019_25_20783.PNG,0.9332476462030156
+head,gradcam++,data/raw/noaa/train/CORAL/MAI-B2488_2019_27_17046.PNG,0.8895772391403912
+head,gradcam++,data/raw/noaa/train/CORAL/MAI-B2488_2019_13_16661.PNG,0.9435521757044589
+head,gradcam++,data/raw/noaa/train/CORAL/MAI-B4005_2019_17_20623.PNG,0.9572061070700196
+head,gradcam++,data/raw/noaa/val/CORAL_BL/MAI-B4037_2019_11_28383.PNG,0.8671893841028235
+head,gradcam++,data/raw/noaa/test/CORAL_BL/MAI-B2488_2019_03_16392.PNG,0.953564166124541
+head,gradcam++,data/raw/noaa/train/CORAL_BL/MAI-B4037_2019_27_28779.PNG,0.892476849147366
+head,gradcam++,data/raw/noaa/test/CORAL_BL/MAI-B4037_2019_03_28109.PNG,0.9115529234553649
+head,gradcam++,data/raw/noaa/train/CORAL_BL/MAI-B2519_2019_14_17561.PNG,0.6509661472891649
+head,gradcam++,data/raw/noaa/train/CORAL_BL/MAI-B4037_2019_19_28574.PNG,0.9334320710631673
+head,gradcam++,data/raw/noaa/train/CORAL_BL/OAH-B005_2019_27_30324.PNG,0.8837161378968683
+head,gradcam++,data/raw/noaa/val/CORAL_BL/MAI-B4037_2019_18_28535.PNG,0.8077404438520784
+head,scorecam,data/raw/noaa/val/CORAL/MAI-B4010_2019_03_22068.PNG,-0.2634734231271517
+head,scorecam,data/raw/noaa/train/CORAL/MAI-B4033_2019_03_26868.PNG,-0.1356852108184855
+head,scorecam,data/raw/noaa/train/CORAL/MAI-B4037_2019_20_28592.PNG,0.850723339402012
+head,scorecam,data/raw/noaa/train/CORAL/OAH-B005_2019_18_30238.PNG,0.7705342981257923
+head,scorecam,data/raw/noaa/train/CORAL/MAI-B4005_2019_25_20783.PNG,0.5070520585699474
+head,scorecam,data/raw/noaa/train/CORAL/MAI-B2488_2019_27_17046.PNG,0.05546418379424471
+head,scorecam,data/raw/noaa/train/CORAL/MAI-B2488_2019_13_16661.PNG,0.531138941010513
+head,scorecam,data/raw/noaa/train/CORAL/MAI-B4005_2019_17_20623.PNG,0.6085918639171528
+head,scorecam,data/raw/noaa/val/CORAL_BL/MAI-B4037_2019_11_28383.PNG,0.31554997532053164
+head,scorecam,data/raw/noaa/test/CORAL_BL/MAI-B2488_2019_03_16392.PNG,0.7301283131283844
+head,scorecam,data/raw/noaa/train/CORAL_BL/MAI-B4037_2019_27_28779.PNG,0.1605390863794217
+head,scorecam,data/raw/noaa/test/CORAL_BL/MAI-B4037_2019_03_28109.PNG,0.7567692058322552
+head,scorecam,data/raw/noaa/train/CORAL_BL/MAI-B2519_2019_14_17561.PNG,0.2851721279748435
+head,scorecam,data/raw/noaa/train/CORAL_BL/MAI-B4037_2019_19_28574.PNG,0.7472625878231601
+head,scorecam,data/raw/noaa/train/CORAL_BL/OAH-B005_2019_27_30324.PNG,0.49620343539390205
+head,scorecam,data/raw/noaa/val/CORAL_BL/MAI-B4037_2019_18_28535.PNG,0.6323925364318985
+head,gradcam_mid,data/raw/noaa/val/CORAL/MAI-B4010_2019_03_22068.PNG,-0.203610551975471
+head,gradcam_mid,data/raw/noaa/train/CORAL/MAI-B4033_2019_03_26868.PNG,-0.2372583443343495
+head,gradcam_mid,data/raw/noaa/train/CORAL/MAI-B4037_2019_20_28592.PNG,0.4998581938147702
+head,gradcam_mid,data/raw/noaa/train/CORAL/OAH-B005_2019_18_30238.PNG,0.2209960363832361
+head,gradcam_mid,data/raw/noaa/train/CORAL/MAI-B4005_2019_25_20783.PNG,0.30747622468369984
+head,gradcam_mid,data/raw/noaa/train/CORAL/MAI-B2488_2019_27_17046.PNG,0.36543016892627594
+head,gradcam_mid,data/raw/noaa/train/CORAL/MAI-B2488_2019_13_16661.PNG,0.3320378021366277
+head,gradcam_mid,data/raw/noaa/train/CORAL/MAI-B4005_2019_17_20623.PNG,-0.10576054740608373
+head,gradcam_mid,data/raw/noaa/val/CORAL_BL/MAI-B4037_2019_11_28383.PNG,-0.091399185124891
+head,gradcam_mid,data/raw/noaa/test/CORAL_BL/MAI-B2488_2019_03_16392.PNG,-0.17068703990366937
+head,gradcam_mid,data/raw/noaa/train/CORAL_BL/MAI-B4037_2019_27_28779.PNG,0.09833142946373245
+head,gradcam_mid,data/raw/noaa/test/CORAL_BL/MAI-B4037_2019_03_28109.PNG,0.24149619477971018
+head,gradcam_mid,data/raw/noaa/train/CORAL_BL/MAI-B2519_2019_14_17561.PNG,0.16325261096959848
+head,gradcam_mid,data/raw/noaa/train/CORAL_BL/MAI-B4037_2019_19_28574.PNG,0.018941778042838076
+head,gradcam_mid,data/raw/noaa/train/CORAL_BL/OAH-B005_2019_27_30324.PNG,-0.3249368637944809
+head,gradcam_mid,data/raw/noaa/val/CORAL_BL/MAI-B4037_2019_18_28535.PNG,0.1683288949861403
+head + last 1 stage,gradcam,data/raw/noaa/val/CORAL/MAI-B4010_2019_03_22068.PNG,-0.33769773553037125
+head + last 1 stage,gradcam,data/raw/noaa/train/CORAL/MAI-B4033_2019_03_26868.PNG,0.28806043368186846
+head + last 1 stage,gradcam,data/raw/noaa/train/CORAL/MAI-B4037_2019_20_28592.PNG,0.2357342075519733
+head + last 1 stage,gradcam,data/raw/noaa/train/CORAL/OAH-B005_2019_18_30238.PNG,0.3173452527950165
+head + last 1 stage,gradcam,data/raw/noaa/train/CORAL/MAI-B4005_2019_25_20783.PNG,0.3103248395832961
+head + last 1 stage,gradcam,data/raw/noaa/train/CORAL/MAI-B2488_2019_27_17046.PNG,-0.186492556510143
+head + last 1 stage,gradcam,data/raw/noaa/train/CORAL/MAI-B2488_2019_13_16661.PNG,0.14634629727775098
+head + last 1 stage,gradcam,data/raw/noaa/train/CORAL/MAI-B4005_2019_17_20623.PNG,0.1706235182087977
+head + last 1 stage,gradcam,data/raw/noaa/val/CORAL_BL/MAI-B4037_2019_11_28383.PNG,0.28120945455386115
+head + last 1 stage,gradcam,data/raw/noaa/test/CORAL_BL/MAI-B2488_2019_03_16392.PNG,0.24729424382535328
+head + last 1 stage,gradcam,data/raw/noaa/train/CORAL_BL/MAI-B4037_2019_27_28779.PNG,0.308361218869015
+head + last 1 stage,gradcam,data/raw/noaa/test/CORAL_BL/MAI-B4037_2019_03_28109.PNG,0.5196874795429941
+head + last 1 stage,gradcam,data/raw/noaa/train/CORAL_BL/MAI-B2519_2019_14_17561.PNG,-0.02154654171083887
+head + last 1 stage,gradcam,data/raw/noaa/train/CORAL_BL/MAI-B4037_2019_19_28574.PNG,0.018733773705934174
+head + last 1 stage,gradcam,data/raw/noaa/train/CORAL_BL/OAH-B005_2019_27_30324.PNG,0.00694235571903234
+head + last 1 stage,gradcam,data/raw/noaa/val/CORAL_BL/MAI-B4037_2019_18_28535.PNG,0.3132560862363893
+head + last 1 stage,gradcam++,data/raw/noaa/val/CORAL/MAI-B4010_2019_03_22068.PNG,0.5509986618869883
+head + last 1 stage,gradcam++,data/raw/noaa/train/CORAL/MAI-B4033_2019_03_26868.PNG,0.7316156015738955
+head + last 1 stage,gradcam++,data/raw/noaa/train/CORAL/MAI-B4037_2019_20_28592.PNG,0.4682070922667212
+head + last 1 stage,gradcam++,data/raw/noaa/train/CORAL/OAH-B005_2019_18_30238.PNG,0.4218931817522166
+head + last 1 stage,gradcam++,data/raw/noaa/train/CORAL/MAI-B4005_2019_25_20783.PNG,0.5890249423089271
+head + last 1 stage,gradcam++,data/raw/noaa/train/CORAL/MAI-B2488_2019_27_17046.PNG,0.35194022591768914
+head + last 1 stage,gradcam++,data/raw/noaa/train/CORAL/MAI-B2488_2019_13_16661.PNG,0.8608816134618754
+head + last 1 stage,gradcam++,data/raw/noaa/train/CORAL/MAI-B4005_2019_17_20623.PNG,0.8411427458527585
+head + last 1 stage,gradcam++,data/raw/noaa/val/CORAL_BL/MAI-B4037_2019_11_28383.PNG,0.7110672855318155
+head + last 1 stage,gradcam++,data/raw/noaa/test/CORAL_BL/MAI-B2488_2019_03_16392.PNG,0.8044160479043626
+head + last 1 stage,gradcam++,data/raw/noaa/train/CORAL_BL/MAI-B4037_2019_27_28779.PNG,0.749395040432991
+head + last 1 stage,gradcam++,data/raw/noaa/test/CORAL_BL/MAI-B4037_2019_03_28109.PNG,0.7397550333060973
+head + last 1 stage,gradcam++,data/raw/noaa/train/CORAL_BL/MAI-B2519_2019_14_17561.PNG,0.7187329062243895
+head + last 1 stage,gradcam++,data/raw/noaa/train/CORAL_BL/MAI-B4037_2019_19_28574.PNG,0.7333314432421979
+head + last 1 stage,gradcam++,data/raw/noaa/train/CORAL_BL/OAH-B005_2019_27_30324.PNG,0.49293824952628196
+head + last 1 stage,gradcam++,data/raw/noaa/val/CORAL_BL/MAI-B4037_2019_18_28535.PNG,0.3756882455965577
+head + last 1 stage,scorecam,data/raw/noaa/val/CORAL/MAI-B4010_2019_03_22068.PNG,0.39911489189811666
+head + last 1 stage,scorecam,data/raw/noaa/train/CORAL/MAI-B4033_2019_03_26868.PNG,-0.21153690370504624
+head + last 1 stage,scorecam,data/raw/noaa/train/CORAL/MAI-B4037_2019_20_28592.PNG,0.17145808179817718
+head + last 1 stage,scorecam,data/raw/noaa/train/CORAL/OAH-B005_2019_18_30238.PNG,-0.26118019838430584
+head + last 1 stage,scorecam,data/raw/noaa/train/CORAL/MAI-B4005_2019_25_20783.PNG,-0.033279212339391205
+head + last 1 stage,scorecam,data/raw/noaa/train/CORAL/MAI-B2488_2019_27_17046.PNG,0.03451336212570216
+head + last 1 stage,scorecam,data/raw/noaa/train/CORAL/MAI-B2488_2019_13_16661.PNG,0.012870138916258827
+head + last 1 stage,scorecam,data/raw/noaa/train/CORAL/MAI-B4005_2019_17_20623.PNG,0.2006804545860169
+head + last 1 stage,scorecam,data/raw/noaa/val/CORAL_BL/MAI-B4037_2019_11_28383.PNG,0.04769128988047744
+head + last 1 stage,scorecam,data/raw/noaa/test/CORAL_BL/MAI-B2488_2019_03_16392.PNG,-0.19355148763710547
+head + last 1 stage,scorecam,data/raw/noaa/train/CORAL_BL/MAI-B4037_2019_27_28779.PNG,-0.09134005236755369
+head + last 1 stage,scorecam,data/raw/noaa/test/CORAL_BL/MAI-B4037_2019_03_28109.PNG,-0.4451968980903867
+head + last 1 stage,scorecam,data/raw/noaa/train/CORAL_BL/MAI-B2519_2019_14_17561.PNG,-0.03909678099753487
+head + last 1 stage,scorecam,data/raw/noaa/train/CORAL_BL/MAI-B4037_2019_19_28574.PNG,0.5706910245095417
+head + last 1 stage,scorecam,data/raw/noaa/train/CORAL_BL/OAH-B005_2019_27_30324.PNG,-0.006629708123932778
+head + last 1 stage,scorecam,data/raw/noaa/val/CORAL_BL/MAI-B4037_2019_18_28535.PNG,-0.557820182819652
+head + last 1 stage,gradcam_mid,data/raw/noaa/val/CORAL/MAI-B4010_2019_03_22068.PNG,0.12072732174938201
+head + last 1 stage,gradcam_mid,data/raw/noaa/train/CORAL/MAI-B4033_2019_03_26868.PNG,-0.06668121483473792
+head + last 1 stage,gradcam_mid,data/raw/noaa/train/CORAL/MAI-B4037_2019_20_28592.PNG,0.23393373132138356
+head + last 1 stage,gradcam_mid,data/raw/noaa/train/CORAL/OAH-B005_2019_18_30238.PNG,0.15808682878770983
+head + last 1 stage,gradcam_mid,data/raw/noaa/train/CORAL/MAI-B4005_2019_25_20783.PNG,0.028369119713987763
+head + last 1 stage,gradcam_mid,data/raw/noaa/train/CORAL/MAI-B2488_2019_27_17046.PNG,-0.16497590442466914
+head + last 1 stage,gradcam_mid,data/raw/noaa/train/CORAL/MAI-B2488_2019_13_16661.PNG,-0.22319841346036245
+head + last 1 stage,gradcam_mid,data/raw/noaa/train/CORAL/MAI-B4005_2019_17_20623.PNG,0.10402503605612509
+head + last 1 stage,gradcam_mid,data/raw/noaa/val/CORAL_BL/MAI-B4037_2019_11_28383.PNG,-0.15015564306417573
+head + last 1 stage,gradcam_mid,data/raw/noaa/test/CORAL_BL/MAI-B2488_2019_03_16392.PNG,0.016398208093381522
+head + last 1 stage,gradcam_mid,data/raw/noaa/train/CORAL_BL/MAI-B4037_2019_27_28779.PNG,-0.2828071248104906
+head + last 1 stage,gradcam_mid,data/raw/noaa/test/CORAL_BL/MAI-B4037_2019_03_28109.PNG,-0.29111094548688793
+head + last 1 stage,gradcam_mid,data/raw/noaa/train/CORAL_BL/MAI-B2519_2019_14_17561.PNG,-0.2959626962752849
+head + last 1 stage,gradcam_mid,data/raw/noaa/train/CORAL_BL/MAI-B4037_2019_19_28574.PNG,-0.06416534401172688
+head + last 1 stage,gradcam_mid,data/raw/noaa/train/CORAL_BL/OAH-B005_2019_27_30324.PNG,0.09594279859388102
+head + last 1 stage,gradcam_mid,data/raw/noaa/val/CORAL_BL/MAI-B4037_2019_18_28535.PNG,-0.013763792456808286
+head + last 2 stages,gradcam,data/raw/noaa/val/CORAL/MAI-B4010_2019_03_22068.PNG,0.3181496113468557
+head + last 2 stages,gradcam,data/raw/noaa/train/CORAL/MAI-B4033_2019_03_26868.PNG,0.018798991469456988
+head + last 2 stages,gradcam,data/raw/noaa/train/CORAL/MAI-B4037_2019_20_28592.PNG,-0.1738053097578234
+head + last 2 stages,gradcam,data/raw/noaa/train/CORAL/OAH-B005_2019_18_30238.PNG,0.046846171169927384
+head + last 2 stages,gradcam,data/raw/noaa/train/CORAL/MAI-B4005_2019_25_20783.PNG,-0.3949193281728381
+head + last 2 stages,gradcam,data/raw/noaa/train/CORAL/MAI-B2488_2019_27_17046.PNG,-0.01488618740263066
+head + last 2 stages,gradcam,data/raw/noaa/train/CORAL/MAI-B2488_2019_13_16661.PNG,-0.18145544777925182
+head + last 2 stages,gradcam,data/raw/noaa/train/CORAL/MAI-B4005_2019_17_20623.PNG,0.13638218866566248
+head + last 2 stages,gradcam,data/raw/noaa/val/CORAL_BL/MAI-B4037_2019_11_28383.PNG,0.42482951392288293
+head + last 2 stages,gradcam,data/raw/noaa/test/CORAL_BL/MAI-B2488_2019_03_16392.PNG,-0.07513182725501703
+head + last 2 stages,gradcam,data/raw/noaa/train/CORAL_BL/MAI-B4037_2019_27_28779.PNG,0.18702866306786017
+head + last 2 stages,gradcam,data/raw/noaa/test/CORAL_BL/MAI-B4037_2019_03_28109.PNG,0.17206394063044836
+head + last 2 stages,gradcam,data/raw/noaa/train/CORAL_BL/MAI-B2519_2019_14_17561.PNG,0.21211471311648752
+head + last 2 stages,gradcam,data/raw/noaa/train/CORAL_BL/MAI-B4037_2019_19_28574.PNG,0.10340020323975604
+head + last 2 stages,gradcam,data/raw/noaa/train/CORAL_BL/OAH-B005_2019_27_30324.PNG,-0.07167944194911954
+head + last 2 stages,gradcam,data/raw/noaa/val/CORAL_BL/MAI-B4037_2019_18_28535.PNG,0.11735357199013945
+head + last 2 stages,gradcam++,data/raw/noaa/val/CORAL/MAI-B4010_2019_03_22068.PNG,0.31423717242174315
+head + last 2 stages,gradcam++,data/raw/noaa/train/CORAL/MAI-B4033_2019_03_26868.PNG,0.16293066765816028
+head + last 2 stages,gradcam++,data/raw/noaa/train/CORAL/MAI-B4037_2019_20_28592.PNG,0.28910001178875727
+head + last 2 stages,gradcam++,data/raw/noaa/train/CORAL/OAH-B005_2019_18_30238.PNG,0.33396854622694744
+head + last 2 stages,gradcam++,data/raw/noaa/train/CORAL/MAI-B4005_2019_25_20783.PNG,-0.1029722383926092
+head + last 2 stages,gradcam++,data/raw/noaa/train/CORAL/MAI-B2488_2019_27_17046.PNG,-0.29913406527508635
+head + last 2 stages,gradcam++,data/raw/noaa/train/CORAL/MAI-B2488_2019_13_16661.PNG,-0.03749498173535423
+head + last 2 stages,gradcam++,data/raw/noaa/train/CORAL/MAI-B4005_2019_17_20623.PNG,-0.4853453831089884
+head + last 2 stages,gradcam++,data/raw/noaa/val/CORAL_BL/MAI-B4037_2019_11_28383.PNG,0.3209144178861248
+head + last 2 stages,gradcam++,data/raw/noaa/test/CORAL_BL/MAI-B2488_2019_03_16392.PNG,0.009530983379054584
+head + last 2 stages,gradcam++,data/raw/noaa/train/CORAL_BL/MAI-B4037_2019_27_28779.PNG,0.17853961779291816
+head + last 2 stages,gradcam++,data/raw/noaa/test/CORAL_BL/MAI-B4037_2019_03_28109.PNG,0.3485438499874076
+head + last 2 stages,gradcam++,data/raw/noaa/train/CORAL_BL/MAI-B2519_2019_14_17561.PNG,0.3347369297750659
+head + last 2 stages,gradcam++,data/raw/noaa/train/CORAL_BL/MAI-B4037_2019_19_28574.PNG,-0.29784142983221507
+head + last 2 stages,gradcam++,data/raw/noaa/train/CORAL_BL/OAH-B005_2019_27_30324.PNG,0.10706481116616803
+head + last 2 stages,gradcam++,data/raw/noaa/val/CORAL_BL/MAI-B4037_2019_18_28535.PNG,0.03224106885604795
+head + last 2 stages,scorecam,data/raw/noaa/val/CORAL/MAI-B4010_2019_03_22068.PNG,-0.04982185285915583
+head + last 2 stages,scorecam,data/raw/noaa/train/CORAL/MAI-B4033_2019_03_26868.PNG,-0.36370158963774496
+head + last 2 stages,scorecam,data/raw/noaa/train/CORAL/MAI-B4037_2019_20_28592.PNG,0.43112064151726787
+head + last 2 stages,scorecam,data/raw/noaa/train/CORAL/OAH-B005_2019_18_30238.PNG,0.26566360428064784
+head + last 2 stages,scorecam,data/raw/noaa/train/CORAL/MAI-B4005_2019_25_20783.PNG,0.3011945801623035
+head + last 2 stages,scorecam,data/raw/noaa/train/CORAL/MAI-B2488_2019_27_17046.PNG,-0.08057569700652265
+head + last 2 stages,scorecam,data/raw/noaa/train/CORAL/MAI-B2488_2019_13_16661.PNG,0.01641252672952987
+head + last 2 stages,scorecam,data/raw/noaa/train/CORAL/MAI-B4005_2019_17_20623.PNG,-0.32379158023127663
+head + last 2 stages,scorecam,data/raw/noaa/val/CORAL_BL/MAI-B4037_2019_11_28383.PNG,0.33986568410658496
+head + last 2 stages,scorecam,data/raw/noaa/test/CORAL_BL/MAI-B2488_2019_03_16392.PNG,0.13117553696335427
+head + last 2 stages,scorecam,data/raw/noaa/train/CORAL_BL/MAI-B4037_2019_27_28779.PNG,-0.07292102716938174
+head + last 2 stages,scorecam,data/raw/noaa/test/CORAL_BL/MAI-B4037_2019_03_28109.PNG,0.2630372285892472
+head + last 2 stages,scorecam,data/raw/noaa/train/CORAL_BL/MAI-B2519_2019_14_17561.PNG,0.4655054803795086
+head + last 2 stages,scorecam,data/raw/noaa/train/CORAL_BL/MAI-B4037_2019_19_28574.PNG,-0.01940256400401431
+head + last 2 stages,scorecam,data/raw/noaa/train/CORAL_BL/OAH-B005_2019_27_30324.PNG,0.06555694479413104
+head + last 2 stages,scorecam,data/raw/noaa/val/CORAL_BL/MAI-B4037_2019_18_28535.PNG,-0.05146522129791562
+head + last 2 stages,gradcam_mid,data/raw/noaa/val/CORAL/MAI-B4010_2019_03_22068.PNG,0.17813094980333322
+head + last 2 stages,gradcam_mid,data/raw/noaa/train/CORAL/MAI-B4033_2019_03_26868.PNG,0.26836773647861273
+head + last 2 stages,gradcam_mid,data/raw/noaa/train/CORAL/MAI-B4037_2019_20_28592.PNG,0.1855425430805801
+head + last 2 stages,gradcam_mid,data/raw/noaa/train/CORAL/OAH-B005_2019_18_30238.PNG,-0.09867034876310239
+head + last 2 stages,gradcam_mid,data/raw/noaa/train/CORAL/MAI-B4005_2019_25_20783.PNG,-0.24199379668481477
+head + last 2 stages,gradcam_mid,data/raw/noaa/train/CORAL/MAI-B2488_2019_27_17046.PNG,-0.17078035687605905
+head + last 2 stages,gradcam_mid,data/raw/noaa/train/CORAL/MAI-B2488_2019_13_16661.PNG,-0.13692969646571543
+head + last 2 stages,gradcam_mid,data/raw/noaa/train/CORAL/MAI-B4005_2019_17_20623.PNG,-0.29572502854759886
+head + last 2 stages,gradcam_mid,data/raw/noaa/val/CORAL_BL/MAI-B4037_2019_11_28383.PNG,-0.0054461114929602135
+head + last 2 stages,gradcam_mid,data/raw/noaa/test/CORAL_BL/MAI-B2488_2019_03_16392.PNG,-0.05117526037055605
+head + last 2 stages,gradcam_mid,data/raw/noaa/train/CORAL_BL/MAI-B4037_2019_27_28779.PNG,0.1135020039380725
+head + last 2 stages,gradcam_mid,data/raw/noaa/test/CORAL_BL/MAI-B4037_2019_03_28109.PNG,0.15085023838744965
+head + last 2 stages,gradcam_mid,data/raw/noaa/train/CORAL_BL/MAI-B2519_2019_14_17561.PNG,0.07258506202709485
+head + last 2 stages,gradcam_mid,data/raw/noaa/train/CORAL_BL/MAI-B4037_2019_19_28574.PNG,0.1675428833251289
+head + last 2 stages,gradcam_mid,data/raw/noaa/train/CORAL_BL/OAH-B005_2019_27_30324.PNG,0.05537260890322149
+head + last 2 stages,gradcam_mid,data/raw/noaa/val/CORAL_BL/MAI-B4037_2019_18_28535.PNG,0.20900276806849966

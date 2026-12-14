@@ -1,0 +1,5 @@
+variant,feature,noaa_mean,esahit_mean,gap_in_sd
+raw,brightness,105.378,79.875,-0.741
+raw,colourfulness,26.443,71.022,2.075
+wbclahe,brightness,113.809,88.006,-0.897
+wbclahe,colourfulness,21.588,63.227,2.176

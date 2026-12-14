@@ -1,0 +1,13 @@
+train_on,test_on,seed,n,auc_raw,auc_wbclahe,dAUC,lo,hi,setting
+noaa,noaa_test,42,2094,0.9512,0.9438,-0.0075,-0.0119,-0.0035,noaa_in
+noaa,noaa_test,7,2094,0.9499,0.9427,-0.0073,-0.0114,-0.0031,noaa_in
+noaa,noaa_test,2026,2094,0.951,0.9461,-0.0049,-0.0088,-0.0008,noaa_in
+noaa,esahit_all,42,1080,0.5819,0.513,-0.0689,-0.101,-0.0404,noaa_x
+noaa,esahit_all,7,1080,0.5575,0.5805,0.0231,-0.001,0.0468,noaa_x
+noaa,esahit_all,2026,1080,0.532,0.5371,0.0051,-0.0246,0.0351,noaa_x
+esahit,esahit_test,42,155,0.9973,0.991,-0.0063,-0.0149,-0.0008,esa_in
+esahit,esahit_test,7,155,0.9983,0.9951,-0.0032,-0.0095,0.0009,esa_in
+esahit,esahit_test,2026,155,0.9986,0.9941,-0.0046,-0.012,-0.0002,esa_in
+esahit,noaa_all,42,10379,0.6464,0.5728,-0.0735,-0.0796,-0.0675,esa_x
+esahit,noaa_all,7,10379,0.6599,0.6108,-0.0491,-0.0546,-0.044,esa_x
+esahit,noaa_all,2026,10379,0.658,0.613,-0.045,-0.0502,-0.0393,esa_x

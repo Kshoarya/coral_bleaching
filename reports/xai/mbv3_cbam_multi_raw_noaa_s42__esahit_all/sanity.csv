@@ -1,0 +1,193 @@
+level,method,path,spearman
+head,gradcam,data/raw/esahit/total_dataset/healthy_hbd_471.png,0.13923511728941088
+head,gradcam,data/raw/esahit/total_dataset/healthy_bu_132.png,-0.28056294712677193
+head,gradcam,data/raw/esahit/total_dataset/healthy_hbd_670.png,-0.17914731580669516
+head,gradcam,data/raw/esahit/total_dataset/healthy_hbd_298.png,-0.4144283038448967
+head,gradcam,data/raw/esahit/total_dataset/healthy_hbd_533.png,0.36735902728867487
+head,gradcam,data/raw/esahit/total_dataset/healthy_hbd_660.png,0.052078746461425546
+head,gradcam,data/raw/esahit/total_dataset/healthy_hbd_554.png,0.06937883903754133
+head,gradcam,data/raw/esahit/total_dataset/healthy_hbd_46.png,-0.13954474258459656
+head,gradcam,data/raw/esahit/total_dataset/unhealthy_bu_145.png,0.011999361432978304
+head,gradcam,data/raw/esahit/total_dataset/unhealthy_hbd_271.png,-0.3493376979719289
+head,gradcam,data/raw/esahit/total_dataset/unhealthy_hbd_437.png,-0.062281251914963864
+head,gradcam,data/raw/esahit/total_dataset/unhealthy_bu_107.png,-0.035962151180027074
+head,gradcam,data/raw/esahit/total_dataset/unhealthy_bu_89.png,0.2905255255090814
+head,gradcam,data/raw/esahit/total_dataset/unhealthy_hbd_502.png,-0.6929854675991705
+head,gradcam,data/raw/esahit/total_dataset/unhealthy_hbd_577.png,-0.37687867375542994
+head,gradcam,data/raw/esahit/total_dataset/unhealthy_hbd_304.png,-0.24696829766092526
+head,gradcam++,data/raw/esahit/total_dataset/healthy_hbd_471.png,0.9663156377989628
+head,gradcam++,data/raw/esahit/total_dataset/healthy_bu_132.png,0.9652130518688877
+head,gradcam++,data/raw/esahit/total_dataset/healthy_hbd_670.png,0.8137547915304787
+head,gradcam++,data/raw/esahit/total_dataset/healthy_hbd_298.png,0.959332016543528
+head,gradcam++,data/raw/esahit/total_dataset/healthy_hbd_533.png,0.9706002861094242
+head,gradcam++,data/raw/esahit/total_dataset/healthy_hbd_660.png,0.93479941334223
+head,gradcam++,data/raw/esahit/total_dataset/healthy_hbd_554.png,0.9412406447248857
+head,gradcam++,data/raw/esahit/total_dataset/healthy_hbd_46.png,0.914655816302627
+head,gradcam++,data/raw/esahit/total_dataset/unhealthy_bu_145.png,0.9047688826483976
+head,gradcam++,data/raw/esahit/total_dataset/unhealthy_hbd_271.png,0.9208259139909165
+head,gradcam++,data/raw/esahit/total_dataset/unhealthy_hbd_437.png,0.9409646552380492
+head,gradcam++,data/raw/esahit/total_dataset/unhealthy_bu_107.png,0.9587209006738391
+head,gradcam++,data/raw/esahit/total_dataset/unhealthy_bu_89.png,0.8261748723009148
+head,gradcam++,data/raw/esahit/total_dataset/unhealthy_hbd_502.png,0.9527038374703859
+head,gradcam++,data/raw/esahit/total_dataset/unhealthy_hbd_577.png,0.9825494234608049
+head,gradcam++,data/raw/esahit/total_dataset/unhealthy_hbd_304.png,0.8339101038139803
+head,scorecam,data/raw/esahit/total_dataset/healthy_hbd_471.png,0.9988152491240092
+head,scorecam,data/raw/esahit/total_dataset/healthy_bu_132.png,0.9826345412279622
+head,scorecam,data/raw/esahit/total_dataset/healthy_hbd_670.png,0.9736548269665606
+head,scorecam,data/raw/esahit/total_dataset/healthy_hbd_298.png,0.827069740709803
+head,scorecam,data/raw/esahit/total_dataset/healthy_hbd_533.png,0.9056618758311022
+head,scorecam,data/raw/esahit/total_dataset/healthy_hbd_660.png,0.8299891854445466
+head,scorecam,data/raw/esahit/total_dataset/healthy_hbd_554.png,0.6308299767876532
+head,scorecam,data/raw/esahit/total_dataset/healthy_hbd_46.png,0.33000054102489007
+head,scorecam,data/raw/esahit/total_dataset/unhealthy_bu_145.png,0.268130579043399
+head,scorecam,data/raw/esahit/total_dataset/unhealthy_hbd_271.png,0.25467832866892953
+head,scorecam,data/raw/esahit/total_dataset/unhealthy_hbd_437.png,0.6849379752026913
+head,scorecam,data/raw/esahit/total_dataset/unhealthy_bu_107.png,0.9873786793706282
+head,scorecam,data/raw/esahit/total_dataset/unhealthy_bu_89.png,0.92094309294086
+head,scorecam,data/raw/esahit/total_dataset/unhealthy_hbd_502.png,0.7128081832362912
+head,scorecam,data/raw/esahit/total_dataset/unhealthy_hbd_577.png,0.7013659181724962
+head,scorecam,data/raw/esahit/total_dataset/unhealthy_hbd_304.png,0.6073650296461651
+head,gradcam_mid,data/raw/esahit/total_dataset/healthy_hbd_471.png,0.01980900267247605
+head,gradcam_mid,data/raw/esahit/total_dataset/healthy_bu_132.png,0.061772073523894515
+head,gradcam_mid,data/raw/esahit/total_dataset/healthy_hbd_670.png,-0.35466310003245277
+head,gradcam_mid,data/raw/esahit/total_dataset/healthy_hbd_298.png,-0.21741278953299945
+head,gradcam_mid,data/raw/esahit/total_dataset/healthy_hbd_533.png,0.6037485862447134
+head,gradcam_mid,data/raw/esahit/total_dataset/healthy_hbd_660.png,0.03246584045126198
+head,gradcam_mid,data/raw/esahit/total_dataset/healthy_hbd_554.png,-0.03043403625688654
+head,gradcam_mid,data/raw/esahit/total_dataset/healthy_hbd_46.png,0.4507100204144363
+head,gradcam_mid,data/raw/esahit/total_dataset/unhealthy_bu_145.png,0.4006683112882497
+head,gradcam_mid,data/raw/esahit/total_dataset/unhealthy_hbd_271.png,-0.2661357234342638
+head,gradcam_mid,data/raw/esahit/total_dataset/unhealthy_hbd_437.png,0.025132329116929957
+head,gradcam_mid,data/raw/esahit/total_dataset/unhealthy_bu_107.png,0.30717154821279696
+head,gradcam_mid,data/raw/esahit/total_dataset/unhealthy_bu_89.png,0.2896957242844192
+head,gradcam_mid,data/raw/esahit/total_dataset/unhealthy_hbd_502.png,-0.15091674446488512
+head,gradcam_mid,data/raw/esahit/total_dataset/unhealthy_hbd_577.png,0.2963831947986638
+head,gradcam_mid,data/raw/esahit/total_dataset/unhealthy_hbd_304.png,-0.34244642976520606
+head + last 1 stage,gradcam,data/raw/esahit/total_dataset/healthy_hbd_471.png,-0.02938231959773586
+head + last 1 stage,gradcam,data/raw/esahit/total_dataset/healthy_bu_132.png,0.4498545223019024
+head + last 1 stage,gradcam,data/raw/esahit/total_dataset/healthy_hbd_670.png,-0.2830814846288921
+head + last 1 stage,gradcam,data/raw/esahit/total_dataset/healthy_hbd_298.png,-0.05735426604797629
+head + last 1 stage,gradcam,data/raw/esahit/total_dataset/healthy_hbd_533.png,0.0
+head + last 1 stage,gradcam,data/raw/esahit/total_dataset/healthy_hbd_660.png,0.2577471413311609
+head + last 1 stage,gradcam,data/raw/esahit/total_dataset/healthy_hbd_554.png,-0.1924642179645728
+head + last 1 stage,gradcam,data/raw/esahit/total_dataset/healthy_hbd_46.png,-0.10500547035574015
+head + last 1 stage,gradcam,data/raw/esahit/total_dataset/unhealthy_bu_145.png,0.15335956908566528
+head + last 1 stage,gradcam,data/raw/esahit/total_dataset/unhealthy_hbd_271.png,-0.4631722200048135
+head + last 1 stage,gradcam,data/raw/esahit/total_dataset/unhealthy_hbd_437.png,-0.3298161811385284
+head + last 1 stage,gradcam,data/raw/esahit/total_dataset/unhealthy_bu_107.png,-0.06419198162377646
+head + last 1 stage,gradcam,data/raw/esahit/total_dataset/unhealthy_bu_89.png,0.059663769588189045
+head + last 1 stage,gradcam,data/raw/esahit/total_dataset/unhealthy_hbd_502.png,0.19979838788448126
+head + last 1 stage,gradcam,data/raw/esahit/total_dataset/unhealthy_hbd_577.png,-0.14619659628137108
+head + last 1 stage,gradcam,data/raw/esahit/total_dataset/unhealthy_hbd_304.png,0.19758629172959316
+head + last 1 stage,gradcam++,data/raw/esahit/total_dataset/healthy_hbd_471.png,0.906118036511755
+head + last 1 stage,gradcam++,data/raw/esahit/total_dataset/healthy_bu_132.png,0.8626866478748144
+head + last 1 stage,gradcam++,data/raw/esahit/total_dataset/healthy_hbd_670.png,0.5235301184768958
+head + last 1 stage,gradcam++,data/raw/esahit/total_dataset/healthy_hbd_298.png,0.9204161908364911
+head + last 1 stage,gradcam++,data/raw/esahit/total_dataset/healthy_hbd_533.png,0.8780901008293841
+head + last 1 stage,gradcam++,data/raw/esahit/total_dataset/healthy_hbd_660.png,0.7754509998116245
+head + last 1 stage,gradcam++,data/raw/esahit/total_dataset/healthy_hbd_554.png,0.7138690259660591
+head + last 1 stage,gradcam++,data/raw/esahit/total_dataset/healthy_hbd_46.png,0.8155654511613536
+head + last 1 stage,gradcam++,data/raw/esahit/total_dataset/unhealthy_bu_145.png,0.8264337234405906
+head + last 1 stage,gradcam++,data/raw/esahit/total_dataset/unhealthy_hbd_271.png,0.7534713758484967
+head + last 1 stage,gradcam++,data/raw/esahit/total_dataset/unhealthy_hbd_437.png,0.8095508709717485
+head + last 1 stage,gradcam++,data/raw/esahit/total_dataset/unhealthy_bu_107.png,0.7270697790436379
+head + last 1 stage,gradcam++,data/raw/esahit/total_dataset/unhealthy_bu_89.png,0.609031092610383
+head + last 1 stage,gradcam++,data/raw/esahit/total_dataset/unhealthy_hbd_502.png,0.8651669816472332
+head + last 1 stage,gradcam++,data/raw/esahit/total_dataset/unhealthy_hbd_577.png,0.7614583399446926
+head + last 1 stage,gradcam++,data/raw/esahit/total_dataset/unhealthy_hbd_304.png,0.6498892145013163
+head + last 1 stage,scorecam,data/raw/esahit/total_dataset/healthy_hbd_471.png,0.8592788673359049
+head + last 1 stage,scorecam,data/raw/esahit/total_dataset/healthy_bu_132.png,0.9089978329169054
+head + last 1 stage,scorecam,data/raw/esahit/total_dataset/healthy_hbd_670.png,-0.24817490300560122
+head + last 1 stage,scorecam,data/raw/esahit/total_dataset/healthy_hbd_298.png,0.802494110511843
+head + last 1 stage,scorecam,data/raw/esahit/total_dataset/healthy_hbd_533.png,0.0
+head + last 1 stage,scorecam,data/raw/esahit/total_dataset/healthy_hbd_660.png,0.7656861739766743
+head + last 1 stage,scorecam,data/raw/esahit/total_dataset/healthy_hbd_554.png,0.1425909353160192
+head + last 1 stage,scorecam,data/raw/esahit/total_dataset/healthy_hbd_46.png,0.5568812268416629
+head + last 1 stage,scorecam,data/raw/esahit/total_dataset/unhealthy_bu_145.png,0.7909319254428931
+head + last 1 stage,scorecam,data/raw/esahit/total_dataset/unhealthy_hbd_271.png,-0.22970548037675703
+head + last 1 stage,scorecam,data/raw/esahit/total_dataset/unhealthy_hbd_437.png,-0.05095528839027748
+head + last 1 stage,scorecam,data/raw/esahit/total_dataset/unhealthy_bu_107.png,0.7839734045062188
+head + last 1 stage,scorecam,data/raw/esahit/total_dataset/unhealthy_bu_89.png,-0.18995690234442436
+head + last 1 stage,scorecam,data/raw/esahit/total_dataset/unhealthy_hbd_502.png,0.5267931406080765
+head + last 1 stage,scorecam,data/raw/esahit/total_dataset/unhealthy_hbd_577.png,0.4259638820460495
+head + last 1 stage,scorecam,data/raw/esahit/total_dataset/unhealthy_hbd_304.png,-0.6440786664345568
+head + last 1 stage,gradcam_mid,data/raw/esahit/total_dataset/healthy_hbd_471.png,0.030636834551636644
+head + last 1 stage,gradcam_mid,data/raw/esahit/total_dataset/healthy_bu_132.png,0.08984116822615142
+head + last 1 stage,gradcam_mid,data/raw/esahit/total_dataset/healthy_hbd_670.png,0.21762343358932681
+head + last 1 stage,gradcam_mid,data/raw/esahit/total_dataset/healthy_hbd_298.png,-0.3294222720827088
+head + last 1 stage,gradcam_mid,data/raw/esahit/total_dataset/healthy_hbd_533.png,0.04433717752075165
+head + last 1 stage,gradcam_mid,data/raw/esahit/total_dataset/healthy_hbd_660.png,0.043680389393534635
+head + last 1 stage,gradcam_mid,data/raw/esahit/total_dataset/healthy_hbd_554.png,-0.07321755140472792
+head + last 1 stage,gradcam_mid,data/raw/esahit/total_dataset/healthy_hbd_46.png,-0.31186986957972657
+head + last 1 stage,gradcam_mid,data/raw/esahit/total_dataset/unhealthy_bu_145.png,-0.3437569880658934
+head + last 1 stage,gradcam_mid,data/raw/esahit/total_dataset/unhealthy_hbd_271.png,-0.45983042687427605
+head + last 1 stage,gradcam_mid,data/raw/esahit/total_dataset/unhealthy_hbd_437.png,-0.31928286588269855
+head + last 1 stage,gradcam_mid,data/raw/esahit/total_dataset/unhealthy_bu_107.png,-0.059441842526339606
+head + last 1 stage,gradcam_mid,data/raw/esahit/total_dataset/unhealthy_bu_89.png,-0.1460557056130742
+head + last 1 stage,gradcam_mid,data/raw/esahit/total_dataset/unhealthy_hbd_502.png,0.12876148735521661
+head + last 1 stage,gradcam_mid,data/raw/esahit/total_dataset/unhealthy_hbd_577.png,-0.19049668114644455
+head + last 1 stage,gradcam_mid,data/raw/esahit/total_dataset/unhealthy_hbd_304.png,-0.5049427603779687
+head + last 2 stages,gradcam,data/raw/esahit/total_dataset/healthy_hbd_471.png,0.03889297964878521
+head + last 2 stages,gradcam,data/raw/esahit/total_dataset/healthy_bu_132.png,-0.08557906077356196
+head + last 2 stages,gradcam,data/raw/esahit/total_dataset/healthy_hbd_670.png,-0.15378865122308652
+head + last 2 stages,gradcam,data/raw/esahit/total_dataset/healthy_hbd_298.png,0.036446823251644486
+head + last 2 stages,gradcam,data/raw/esahit/total_dataset/healthy_hbd_533.png,0.2349337612286397
+head + last 2 stages,gradcam,data/raw/esahit/total_dataset/healthy_hbd_660.png,-0.18316073263905422
+head + last 2 stages,gradcam,data/raw/esahit/total_dataset/healthy_hbd_554.png,0.3129460001377962
+head + last 2 stages,gradcam,data/raw/esahit/total_dataset/healthy_hbd_46.png,-0.3351995522786816
+head + last 2 stages,gradcam,data/raw/esahit/total_dataset/unhealthy_bu_145.png,-0.06374456329497354
+head + last 2 stages,gradcam,data/raw/esahit/total_dataset/unhealthy_hbd_271.png,0.08490754345263968
+head + last 2 stages,gradcam,data/raw/esahit/total_dataset/unhealthy_hbd_437.png,-0.021680830566323913
+head + last 2 stages,gradcam,data/raw/esahit/total_dataset/unhealthy_bu_107.png,0.013453147469688759
+head + last 2 stages,gradcam,data/raw/esahit/total_dataset/unhealthy_bu_89.png,0.15732068183687248
+head + last 2 stages,gradcam,data/raw/esahit/total_dataset/unhealthy_hbd_502.png,-0.4494158119729469
+head + last 2 stages,gradcam,data/raw/esahit/total_dataset/unhealthy_hbd_577.png,0.074848159025375
+head + last 2 stages,gradcam,data/raw/esahit/total_dataset/unhealthy_hbd_304.png,-0.29157994324076164
+head + last 2 stages,gradcam++,data/raw/esahit/total_dataset/healthy_hbd_471.png,-0.0019044114650124322
+head + last 2 stages,gradcam++,data/raw/esahit/total_dataset/healthy_bu_132.png,0.06806831750638465
+head + last 2 stages,gradcam++,data/raw/esahit/total_dataset/healthy_hbd_670.png,-0.19794697114021287
+head + last 2 stages,gradcam++,data/raw/esahit/total_dataset/healthy_hbd_298.png,-0.07844045496791106
+head + last 2 stages,gradcam++,data/raw/esahit/total_dataset/healthy_hbd_533.png,0.6706371601487858
+head + last 2 stages,gradcam++,data/raw/esahit/total_dataset/healthy_hbd_660.png,0.20539394034796907
+head + last 2 stages,gradcam++,data/raw/esahit/total_dataset/healthy_hbd_554.png,0.5618551275136621
+head + last 2 stages,gradcam++,data/raw/esahit/total_dataset/healthy_hbd_46.png,0.38102054365975635
+head + last 2 stages,gradcam++,data/raw/esahit/total_dataset/unhealthy_bu_145.png,-0.193451511910955
+head + last 2 stages,gradcam++,data/raw/esahit/total_dataset/unhealthy_hbd_271.png,0.509231533407146
+head + last 2 stages,gradcam++,data/raw/esahit/total_dataset/unhealthy_hbd_437.png,-0.1996820718035804
+head + last 2 stages,gradcam++,data/raw/esahit/total_dataset/unhealthy_bu_107.png,0.058876350319001416
+head + last 2 stages,gradcam++,data/raw/esahit/total_dataset/unhealthy_bu_89.png,0.020439148224819403
+head + last 2 stages,gradcam++,data/raw/esahit/total_dataset/unhealthy_hbd_502.png,-0.059556350635359134
+head + last 2 stages,gradcam++,data/raw/esahit/total_dataset/unhealthy_hbd_577.png,0.048367532953643474
+head + last 2 stages,gradcam++,data/raw/esahit/total_dataset/unhealthy_hbd_304.png,-0.039698051761133356
+head + last 2 stages,scorecam,data/raw/esahit/total_dataset/healthy_hbd_471.png,0.5418117643034822
+head + last 2 stages,scorecam,data/raw/esahit/total_dataset/healthy_bu_132.png,0.39668547147564753
+head + last 2 stages,scorecam,data/raw/esahit/total_dataset/healthy_hbd_670.png,-0.07947306472726605
+head + last 2 stages,scorecam,data/raw/esahit/total_dataset/healthy_hbd_298.png,0.58920178956153
+head + last 2 stages,scorecam,data/raw/esahit/total_dataset/healthy_hbd_533.png,0.7209843759742077
+head + last 2 stages,scorecam,data/raw/esahit/total_dataset/healthy_hbd_660.png,0.03550201221959985
+head + last 2 stages,scorecam,data/raw/esahit/total_dataset/healthy_hbd_554.png,0.1750442454038279
+head + last 2 stages,scorecam,data/raw/esahit/total_dataset/healthy_hbd_46.png,0.22323216035573504
+head + last 2 stages,scorecam,data/raw/esahit/total_dataset/unhealthy_bu_145.png,0.3998072080281099
+head + last 2 stages,scorecam,data/raw/esahit/total_dataset/unhealthy_hbd_271.png,0.09582669925880465
+head + last 2 stages,scorecam,data/raw/esahit/total_dataset/unhealthy_hbd_437.png,-0.03461308207247233
+head + last 2 stages,scorecam,data/raw/esahit/total_dataset/unhealthy_bu_107.png,0.20252788558153872
+head + last 2 stages,scorecam,data/raw/esahit/total_dataset/unhealthy_bu_89.png,0.24255984045606305
+head + last 2 stages,scorecam,data/raw/esahit/total_dataset/unhealthy_hbd_502.png,0.3512473458580573
+head + last 2 stages,scorecam,data/raw/esahit/total_dataset/unhealthy_hbd_577.png,0.3496276303753061
+head + last 2 stages,scorecam,data/raw/esahit/total_dataset/unhealthy_hbd_304.png,0.038693208763706806
+head + last 2 stages,gradcam_mid,data/raw/esahit/total_dataset/healthy_hbd_471.png,-0.0449058889454168
+head + last 2 stages,gradcam_mid,data/raw/esahit/total_dataset/healthy_bu_132.png,0.06464395880935063
+head + last 2 stages,gradcam_mid,data/raw/esahit/total_dataset/healthy_hbd_670.png,0.11272762660655895
+head + last 2 stages,gradcam_mid,data/raw/esahit/total_dataset/healthy_hbd_298.png,0.21189695423867325
+head + last 2 stages,gradcam_mid,data/raw/esahit/total_dataset/healthy_hbd_533.png,0.6082002066760274
+head + last 2 stages,gradcam_mid,data/raw/esahit/total_dataset/healthy_hbd_660.png,0.06621964410033156
+head + last 2 stages,gradcam_mid,data/raw/esahit/total_dataset/healthy_hbd_554.png,0.2772917691944923
+head + last 2 stages,gradcam_mid,data/raw/esahit/total_dataset/healthy_hbd_46.png,0.008598119762451246
+head + last 2 stages,gradcam_mid,data/raw/esahit/total_dataset/unhealthy_bu_145.png,-0.07627424379977646
+head + last 2 stages,gradcam_mid,data/raw/esahit/total_dataset/unhealthy_hbd_271.png,0.1730957427227788
+head + last 2 stages,gradcam_mid,data/raw/esahit/total_dataset/unhealthy_hbd_437.png,0.15106258565392436
+head + last 2 stages,gradcam_mid,data/raw/esahit/total_dataset/unhealthy_bu_107.png,0.055072919813761466
+head + last 2 stages,gradcam_mid,data/raw/esahit/total_dataset/unhealthy_bu_89.png,-0.12670745667794137
+head + last 2 stages,gradcam_mid,data/raw/esahit/total_dataset/unhealthy_hbd_502.png,0.08070537695576396
+head + last 2 stages,gradcam_mid,data/raw/esahit/total_dataset/unhealthy_hbd_577.png,0.06345674208280722
+head + last 2 stages,gradcam_mid,data/raw/esahit/total_dataset/unhealthy_hbd_304.png,0.09312026658521914

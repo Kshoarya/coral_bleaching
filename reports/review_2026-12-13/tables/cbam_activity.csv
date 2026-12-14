@@ -1,7 +1,0 @@
-seed,data,channel_mean,channel_within_image_sd,channel_across_image_sd,spatial_mean,spatial_within_image_sd,spatial_max_over_min
-42,noaa_test,0.517,0.4521,0.079,0.6958,0.2351,7.6903
-42,esahit_all,0.5151,0.4442,0.0681,0.7107,0.225,6.543
-7,noaa_test,0.4769,0.4604,0.0666,0.771,0.1758,3.6301
-7,esahit_all,0.4789,0.4525,0.059,0.7802,0.1902,4.7123
-2026,noaa_test,0.5108,0.4534,0.073,0.6521,0.2262,6.5594
-2026,esahit_all,0.5132,0.4471,0.0673,0.6704,0.2329,7.5771

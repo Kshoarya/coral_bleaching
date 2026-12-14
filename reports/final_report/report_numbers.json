@@ -1,0 +1,18 @@
+{
+ "n_dead": "420",
+ "n_eilat": "280",
+ "cs_photos": "1124",
+ "cs_candidates": "12369",
+ "cs_total": "1663",
+ "BRIGHT_CS": "0.91",
+ "BRIGHT_NOAA": "0.82",
+ "BRIGHT_ESA": "0.65",
+ "MATCH_CS_NOAA": "0.80",
+ "MATCH_CS_ESA": "0.56",
+ "MATCH_NOAA_ESA": "0.57",
+ "MATCH_NOAA_TWO": "0.80",
+ "SC_H0": "0.14",
+ "SC_H4": "0.42",
+ "SC_B0": "0.48",
+ "SC_B4": "0.92"
+}

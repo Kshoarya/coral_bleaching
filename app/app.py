@@ -37,6 +37,8 @@ def build(run):
     tf = build_transforms(224, train=False)
     cam = GradCAM(model=model, target_layers=[model.feature_layer])
     variant = cfg["variant"]
+    if variant != "raw" and enhance is None:   # never show a preprocessed-trained model unprocessed photos
+        raise RuntimeError(f"This model was trained on '{variant}' images but preprocessing/enhance.py could not be imported.")
 
     def infer(img, low, high):
         img = np.array(Image.fromarray(img).convert("RGB"))   # add this line

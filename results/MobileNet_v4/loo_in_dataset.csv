@@ -1,0 +1,19 @@
+trained_on,tested_on,seed,n,auc,f1
+noaa+esahit,noaa test,42,2094,0.9503,0.8744
+noaa+esahit,esahit test,42,155,0.9968,0.971
+noaa+esahit,noaa test,7,2094,0.9488,0.865
+noaa+esahit,esahit test,7,155,0.9904,0.9286
+noaa+esahit,noaa test,2026,2094,0.9538,0.8751
+noaa+esahit,esahit test,2026,155,0.9978,0.971
+noaa+coralscapes,noaa test,42,2094,0.9482,0.8691
+noaa+coralscapes,coralscapes test,42,365,0.9815,0.9164
+noaa+coralscapes,noaa test,7,2094,0.949,0.8644
+noaa+coralscapes,coralscapes test,7,365,0.9683,0.8836
+noaa+coralscapes,noaa test,2026,2094,0.9517,0.8748
+noaa+coralscapes,coralscapes test,2026,365,0.9738,0.8896
+esahit+coralscapes,esahit test,42,155,0.9946,0.9635
+esahit+coralscapes,coralscapes test,42,365,0.9535,0.8759
+esahit+coralscapes,esahit test,7,155,0.9959,0.971
+esahit+coralscapes,coralscapes test,7,365,0.9609,0.8551
+esahit+coralscapes,esahit test,2026,155,0.9976,0.9781
+esahit+coralscapes,coralscapes test,2026,365,0.9672,0.8935

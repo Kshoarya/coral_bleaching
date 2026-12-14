@@ -1,0 +1,4 @@
+dataset,n,auc_brightness_only
+coralscapes_all,1663,0.91
+noaa_test,2094,0.816
+esahit_all,1080,0.65

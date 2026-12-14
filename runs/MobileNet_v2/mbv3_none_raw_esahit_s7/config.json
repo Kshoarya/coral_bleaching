@@ -1,0 +1,30 @@
+{
+  "splits": "shared/splits_share.csv",
+  "enhanced_dir": "data/enhanced",
+  "train": [
+    "esahit"
+  ],
+  "cross": [
+    "noaa"
+  ],
+  "backbone": "mobilenetv3_large_100",
+  "attention": "none",
+  "variant": "raw",
+  "img_size": 224,
+  "epochs": 30,
+  "freeze_epochs": 2,
+  "bs": 32,
+  "lr": 0.0003,
+  "wd": 0.0001,
+  "label_smoothing": 0.1,
+  "no_water_cast": false,
+  "patience": 7,
+  "seed": 7,
+  "workers": 4,
+  "max_steps": 0,
+  "no_pretrained": false,
+  "out": "runs\\MobileNet_v2",
+  "results_csv": "results\\MobileNet_v2\\results.csv",
+  "run": "mbv3_none_raw_esahit_s7",
+  "train_on": "esahit"
+}

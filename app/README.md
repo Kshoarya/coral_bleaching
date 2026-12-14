@@ -6,6 +6,6 @@ the photo first.
 
 ```
 pip install gradio
-python app/app.py --run runs/MobileNet/mbv3_cbam_raw_noaa_s42
-python app/app.py --run runs/MobileNet/mbv3_cbam_raw_noaa_s42 --share   # temporary public link
+python app/app.py --run runs/MobileNet_v2/mbv3_cbam_multi_raw_noaa_s42
+python app/app.py --run runs/MobileNet_v2/mbv3_cbam_multi_raw_noaa_s42 --share   # temporary public link
 ```

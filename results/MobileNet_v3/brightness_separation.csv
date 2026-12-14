@@ -1,0 +1,5 @@
+dataset,variant,auc_brightness_only
+noaa,raw,0.783
+noaa,wbclahe,0.794
+esahit,raw,0.65
+esahit,wbclahe,0.573

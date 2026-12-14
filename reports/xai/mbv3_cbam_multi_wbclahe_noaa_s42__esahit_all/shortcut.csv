@@ -1,0 +1,7 @@
+subset,feature,n,spearman_with_p_bleached
+all images,brightness,1080,-0.058
+all images,colourfulness,1080,0.016
+truly healthy,brightness,605,-0.141
+truly healthy,colourfulness,605,0.049
+truly bleached,brightness,475,0.073
+truly bleached,colourfulness,475,0.055

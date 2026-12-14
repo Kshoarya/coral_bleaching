@@ -1,0 +1,5 @@
+method,deletion_auc,insertion_auc,beats_random_deletion_%,beats_random_insertion_%
+gradcam,0.488,0.614,76.0,88.0
+gradcam++,0.487,0.609,68.0,73.333
+gradcam_mid,0.523,0.543,57.333,52.0
+random,0.544,0.538,,

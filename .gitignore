@@ -13,3 +13,5 @@ __pycache__/
 .vscode/
 
 logs/
+# personal notes and review PDFs (not part of the project)
+personal_docs/

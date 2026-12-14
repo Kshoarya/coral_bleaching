@@ -40,7 +40,7 @@ def main():
     ap.add_argument("--train", nargs="+", default=["noaa"])
     ap.add_argument("--cross", nargs="*", default=["esahit"])
     ap.add_argument("--backbone", default="mobilenetv3_large_100")
-    ap.add_argument("--attention", default="cbam", choices=["cbam", "se", "none"])
+    ap.add_argument("--attention", default="cbam", choices=["cbam", "cbam_multi", "se", "none"])
     ap.add_argument("--variant", default="raw")
     ap.add_argument("--img-size", type=int, default=224)
     ap.add_argument("--epochs", type=int, default=30)

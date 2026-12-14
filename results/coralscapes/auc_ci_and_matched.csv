@@ -1,0 +1,22 @@
+run,attention,train_on,auc,ci_lo,ci_hi,matched_auc,matched_pairs
+mbv3_none_raw_noaa_s2026,none,noaa,0.934,0.9173,0.9485,0.8325,47857
+mbv3_none_raw_noaa_s42,none,noaa,0.9297,0.9141,0.943,0.8323,47857
+mbv3_none_raw_noaa_s7,none,noaa,0.9242,0.9064,0.9403,0.809,47857
+mbv3_cbam_multi_raw_esahit_s2026,cbam_multi,esahit,0.7337,0.6963,0.7685,0.5481,47857
+mbv3_cbam_multi_raw_esahit_s42,cbam_multi,esahit,0.7012,0.66,0.7418,0.528,47857
+mbv3_cbam_multi_raw_esahit_s7,cbam_multi,esahit,0.7505,0.7143,0.785,0.5961,47857
+mbv3_cbam_multi_raw_noaa_s2026,cbam_multi,noaa,0.9167,0.8976,0.9332,0.8033,47857
+mbv3_cbam_multi_raw_noaa_s42,cbam_multi,noaa,0.9253,0.9078,0.9405,0.8094,47857
+mbv3_cbam_multi_raw_noaa_s7,cbam_multi,noaa,0.9182,0.8984,0.9364,0.7847,47857
+mbv3_none_raw_esahit_s2026,none,esahit,0.7153,0.6727,0.7534,0.5182,47857
+mbv3_none_raw_esahit_s42,none,esahit,0.6815,0.6398,0.7195,0.5471,47857
+mbv3_none_raw_esahit_s7,none,esahit,0.7539,0.716,0.7891,0.6239,47857
+mbv3_se_raw_esahit_s2026,se,esahit,0.6592,0.6164,0.6993,0.5141,47857
+mbv3_se_raw_esahit_s42,se,esahit,0.681,0.6388,0.7164,0.5112,47857
+mbv3_se_raw_esahit_s7,se,esahit,0.681,0.6434,0.7171,0.5926,47857
+mbv3_se_raw_noaa_s2026,se,noaa,0.9273,0.9084,0.944,0.805,47857
+mbv3_se_raw_noaa_s42,se,noaa,0.9147,0.8956,0.9316,0.8045,47857
+mbv3_se_raw_noaa_s7,se,noaa,0.9105,0.8909,0.9275,0.7904,47857
+REFERENCE noaa_test s42,cbam_multi,noaa,0.9512,,,0.9155,120425
+REFERENCE noaa_test s7,cbam_multi,noaa,0.9499,,,0.9135,120425
+REFERENCE noaa_test s2026,cbam_multi,noaa,0.951,,,0.9159,120425
