@@ -1,4 +1,13 @@
 {
+ "RN_PARAMS": "24.9",
+ "RN_MS": "93",
+ "MB_MS": "30",
+ "RN_X": "8",
+ "RN_SLOW": "3",
+ "MT_EN_R": "0.63",
+ "MT_EN_M": "0.57",
+ "MT_NE_R": "0.62",
+ "MT_NE_M": "0.53",
  "n_dead": "420",
  "n_eilat": "280",
  "cs_photos": "1124",

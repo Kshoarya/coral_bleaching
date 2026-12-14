@@ -37,6 +37,7 @@ images from a source it has never seen, and show which parts of the image it use
   <li>Tested a standard underwater image enhancement (white balance + contrast correction).</li>
   <li>Trained MobileNetV3 with CBAM attention (3 million parameters), 3 times with different random seeds for every experiment.</li>
   <li>Measured performance on the same dataset and on unseen datasets, with 8 metrics.</li>
+  <li>Compared with a larger standard model (ResNet50) trained the same way.</li>
   <li>Explained the decisions with Grad-CAM heatmaps and tested whether the heatmaps can be trusted.</li>
 </ol>
 
@@ -47,6 +48,7 @@ images from a source it has never seen, and show which parts of the image it use
   <li><b>Training on two datasets</b> clearly helps for the third: esahit → NOAA rises from AUC 0.655 to 0.863.</li>
   <li><b>Image enhancement did not help</b> (it lowered AUC slightly), so the final model uses the original images.</li>
   <li><b>Attention (CBAM)</b> adds only 10 thousand parameters and gives a small gain on new datasets.</li>
+  <li><b>A larger model (ResNet50, 8 times bigger, 3 times slower)</b> is not better overall: slightly worse on the same dataset and on the Red Sea, somewhat better between NOAA and esahit.</li>
   <li><b>Explanations:</b> Grad-CAM passes the trust test. It shows the model looks at the coral, but also that it partly uses overall brightness as a shortcut.</li>
 </ul>
 
@@ -224,9 +226,37 @@ This was done for all three combinations, 3 seeds each, and compared with the si
 Bottom: confusion matrices of the two-dataset models on the unseen dataset (percent of each true class, average over 3 seeds).</p>
 </section>
 
-<!-- ========================================================== 8 XAI -->
+<!-- ========================================================== 8 RESNET50 BASELINE -->
 <section class="page">
-<h2>8. Explainable AI (XAI)</h2>
+<h2>8. Comparison with a larger model: ResNet50</h2>
+<p>To check whether a small model is enough, the standard larger network <b>ResNet50</b> was trained with exactly the same recipe:
+the same CBAM blocks at the same three depths, the same images, split, settings and seeds. Both models were tested on exactly the same images.
+"Paired test" shows in how many of the 3 seeds the difference is clear (95% bootstrap interval of the difference does not include 0).</p>
+{{TAB_RESNET_EFF}}
+{{TAB_RESNET}}
+<ul>
+  <li><b>Same dataset:</b> the small MobileNetV3 is slightly <i>better</i> than ResNet50 (NOAA 0.951 vs 0.936, esahit 0.998 vs 0.975), in all 3 seeds.</li>
+  <li><b>NOAA ↔ esahit:</b> ResNet50 is better (esahit → NOAA 0.704 vs 0.655 in all 3 seeds; NOAA → esahit 0.642 vs 0.557, but this varies between seeds).
+      On brightness-matched pairs it also scores higher (esahit → NOAA {{MT_EN_M}} → {{MT_EN_R}}, NOAA → esahit {{MT_NE_M}} → {{MT_NE_R}}), so part of this gain is real.</li>
+  <li><b>Coralscapes (Red Sea):</b> MobileNetV3 is better (NOAA-trained 0.920 vs 0.904; esahit-trained 0.728 vs 0.641).</li>
+  <li><b>Cost:</b> ResNet50 has about {{RN_X}} times more parameters and is about {{RN_SLOW}} times slower on a CPU ({{RN_MS}} ms vs {{MB_MS}} ms per image).</li>
+  <li><b>Conclusion:</b> the larger model is not better overall. Its gain between NOAA and esahit (0.704) is much smaller than the gain from training
+      the small model on two datasets (0.863 on unseen NOAA, Section 7). MobileNetV3 + CBAM remains the final model.</li>
+</ul>
+<p class="small">Note: the ResNet50 NOAA runs used all 30 epochs (best epoch 25-29), so a longer schedule might improve ResNet50 slightly on NOAA.</p>
+</section>
+
+<section class="page">
+<h2>8. Comparison with ResNet50 (figures)</h2>
+<img src="figures/fig_resnet_baseline.png">
+<p class="cap">Figure 8. ROC-AUC of both models, each dot or square is one seed, lines are the means. Left of the vertical line: same dataset; right: datasets never seen in training.</p>
+<img src="figures/fig_resnet_confusion.png">
+<p class="cap">Figure 9. ResNet50 on the new datasets: confusion matrices (percent of each true class, average over 3 seeds; number of images in brackets).</p>
+</section>
+
+<!-- ========================================================== 9 XAI -->
+<section class="page">
+<h2>9. Explainable AI (XAI)</h2>
 <p>A heatmap shows which parts of the image pushed the model towards its answer (red = strong influence, blue = little).
 We use <b>Grad-CAM</b>, which combines the last feature maps of the network weighted by how much each one affects the output.
 A heatmap is only useful if it can be trusted, so we ran two tests (NOAA-trained model, seed 42).</p>
@@ -246,9 +276,9 @@ any part of the patch is informative.</p>
 </section>
 
 <section class="page">
-<h2>8. XAI: heatmaps on NOAA test images</h2>
+<h2>9. XAI: heatmaps on NOAA test images</h2>
 <img src="figures/fig08_heatmaps_noaa.png" style="height:205mm;width:auto">
-<p class="cap">Figure 8. Left: input image. Right: Grad-CAM heatmap for the model's answer (red = most influence). Two correct decisions and two mistakes.</p>
+<p class="cap">Figure 10. Left: input image. Right: Grad-CAM heatmap for the model's answer (red = most influence). Two correct decisions and two mistakes.</p>
 <ul class="small">
   <li>Correct cases: the heatmap covers the coral surface, as expected for close-up patches.</li>
   <li>False alarm: a healthy patch with a large pale area; the model focuses on the pale parts and answers "bleached" (the brightness shortcut, page "XAI: the brightness shortcut").</li>
@@ -257,9 +287,9 @@ any part of the patch is informative.</p>
 </section>
 
 <section class="page">
-<h2>8. XAI: heatmaps on datasets the model never saw</h2>
+<h2>9. XAI: heatmaps on datasets the model never saw</h2>
 <img src="figures/fig09_heatmaps_new_data.png" style="height:205mm;width:auto">
-<p class="cap">Figure 9. The NOAA-trained model on esahit and Coralscapes images (all four answers are correct).</p>
+<p class="cap">Figure 11. The NOAA-trained model on esahit and Coralscapes images (all four answers are correct).</p>
 <ul class="small">
   <li>Coralscapes patches: the heatmap lies on the coral itself, similar to NOAA.</li>
   <li>esahit whole photos: the heatmap avoids the water and the black border, but in the bleached reef scene the strongest area is <b>not</b> the clearly white colony.
@@ -268,9 +298,9 @@ any part of the patch is informative.</p>
 </section>
 
 <section class="page">
-<h2>8. XAI: the brightness shortcut</h2>
+<h2>9. XAI: the brightness shortcut</h2>
 <img src="figures/fig10_brightness_shortcut.png" style="width:80%">
-<p class="cap">Figure 10. NOAA test patches split into five groups by brightness. Each line is one true class (average of 3 seeds).
+<p class="cap">Figure 12. NOAA test patches split into five groups by brightness. Each line is one true class (average of 3 seeds).
 If the model ignored brightness, each line would be flat.</p>
 <ul>
   <li>For truly <b>healthy</b> coral, the "bleached" score rises from {{SC_H0}} on the darkest patches to {{SC_H4}} on the brightest.</li>
@@ -283,13 +313,14 @@ If the model ignored brightness, each line would be flat.</p>
 
 <!-- ========================================================== 9 CONCLUSION -->
 <section class="page">
-<h2>9. Conclusions</h2>
+<h2>10. Conclusions</h2>
 <ol>
   <li>A 3-million-parameter MobileNetV3 with CBAM attention classifies healthy and bleached coral very well within a dataset (AUC 0.951 on NOAA, 0.998 on esahit) and runs in about 29 ms per image on a CPU.</li>
   <li>Generalisation depends on the <b>type of photo</b>. Close-up survey patches transfer well across regions (Hawaii → Red Sea, AUC 0.920); whole web photos do not (≈ 0.5-0.66).</li>
   <li><b>Training on more than one dataset</b> is the most effective step for new data (esahit → NOAA from 0.655 to 0.863).</li>
   <li>Standard underwater enhancement (white balance + CLAHE) <b>did not help</b>; the original images work better.</li>
   <li>CBAM attention gives a small gain on new datasets at almost no cost.</li>
+  <li>A ResNet50 trained the same way is not better overall, while being about 8 times larger and 3 times slower, so the small model is the better choice for field use.</li>
   <li>Grad-CAM is a trustworthy explanation method for this model. It reveals that brightness is partly used as a shortcut.</li>
 </ol>
 
@@ -299,12 +330,11 @@ If the model ignored brightness, each line would be flat.</p>
   <li>esahit has no information about where photos were taken, and some test photos are very similar to training photos, so its same-dataset score (0.998) is probably optimistic.</li>
   <li>Coralscapes contains few bleached corals (about 1 in 10 photos), and only clearly visible bleaching is labelled.</li>
   <li>The 0.5 decision threshold does not transfer well to new datasets (good ranking, but too many or too few "bleached" answers).</li>
-  <li>No larger baseline model (e.g. ResNet50) has been trained yet for comparison.</li>
 </ul>
 
 <h2 style="margin-top:14pt">Future work</h2>
 <ul>
-  <li>Train a ResNet50 baseline with the same recipe to compare accuracy against size and speed.</li>
+  <li>Train ResNet50 on two datasets as well, to see whether its better NOAA ↔ esahit transfer adds to the multi-dataset gain.</li>
   <li>Test NOAA island by island, and add more datasets with whole-colony photos.</li>
   <li>Adjust the decision threshold for a new site using a few labelled images.</li>
   <li>Reduce the brightness shortcut, e.g. with brightness-varying augmentation during training.</li>

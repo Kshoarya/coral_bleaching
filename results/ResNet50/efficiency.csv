@@ -1,0 +1,3 @@
+model,params_M,size_MB,cpu_ms
+MobileNetV3 + CBAM,2.99,11.4,29.8
+ResNet50 + CBAM,24.89,95.0,93.2

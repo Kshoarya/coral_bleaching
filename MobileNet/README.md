@@ -14,6 +14,7 @@ The small, fast model. Same training recipe as Role B's ResNet50, so the two can
 | `run_preproc.py` | Final model on enhanced (`wbclahe`) images, 3 seeds (runs/MobileNet_v3) |
 | `eval_coralscapes.py` | Tests the trained models on Coralscapes patches, no training (results/coralscapes) |
 | `run_loo.py` | Train on two datasets, test on the third, 3 seeds (runs/MobileNet_v4) |
+| `run_resnet.py` | ResNet50 baseline: same recipe and CBAM at 3 depths, 3 seeds, compared with MobileNetV3 on the same images (runs/ResNet50, results/ResNet50) |
 
 Run everything from the repo root, for example:
 

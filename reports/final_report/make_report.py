@@ -4,7 +4,7 @@ Only reads saved predictions / checkpoints (no training). Run from the repo root
     python reports/final_report/make_report.py            (add --skip-heatmaps to reuse existing heatmap figures)
 Then print final_report.html to PDF (any browser: Print -> Save as PDF, no headers/footers).
 
-Model shown everywhere = the final model: MobileNetV3-Large + CBAM at 3 depths, raw images, seeds 42 / 7 / 2026.
+Model shown everywhere (except the ResNet50 baseline section) = the final model: MobileNetV3-Large + CBAM at 3 depths, raw images, seeds 42 / 7 / 2026.
 """
 import argparse
 import json
@@ -316,6 +316,71 @@ def loo():
     return t, t_in
 
 
+# ------------------------------------------------------------------ 8. ResNet50 baseline (same recipe)
+RN = Path("runs/ResNet50")
+BASE = [("noaa", "noaa_test", "NOAA → NOAA test", "same"), ("esahit", "esahit_test", "esahit → esahit test", "same"),
+        ("noaa", "esahit_all", "NOAA → all esahit", "new"), ("esahit", "noaa_all", "esahit → all NOAA", "new"),
+        ("noaa", "coralscapes_all", "NOAA → Coralscapes", "new"), ("esahit", "coralscapes_all", "esahit → Coralscapes", "new")]
+
+
+def resnet_metrics(tr, te):
+    return pd.DataFrame([metrics(*(lambda d: (d.label.values, d.p_bleached.values))(
+        preds(RN / f"resnet50_cbam_multi_raw_{tr}_s{s}", te))) for s in SEEDS])
+
+
+def resnet():
+    vs = pd.read_csv("results/ResNet50/vs_mobilenet.csv")
+    rows, dots = [], []
+    for tr, te, lab, kind in BASE:
+        r, m = resnet_metrics(tr, te), seeds_metrics("cbam_multi", "raw", tr, te)
+        v = vs[(vs.train_on == tr) & (vs.test_on == te)]
+        up, down = int((v.lo > 0).sum()), int((v.hi < 0).sum())
+        verdict = f"ResNet50 better ({up}/3)" if up >= 2 else (f"MobileNetV3 better ({down}/3)" if down >= 2 else "no clear difference")
+        rows.append([lab, "same dataset" if kind == "same" else "new dataset", fmt(m, "auc"), fmt(r, "auc"),
+                     f"{r.auc.mean() - m.auc.mean():+.3f}", verdict, f"{m.f1.mean():.3f}", f"{r.f1.mean():.3f}"])
+        dots.append((lab, m.auc.values, r.auc.values))
+    t = html_table(["Train → test", "Type", "MobileNetV3 AUC", "ResNet50 AUC", "Difference", "Paired test (seeds)",
+                    "F1 MobileNetV3", "F1 ResNet50"], rows)
+    eff = pd.read_csv("results/ResNet50/efficiency.csv")
+    t_eff = html_table(["Model (both with CBAM at 3 depths)", "Parameters", "Size", "CPU time per image"],
+                       [[e.model, f"{e.params_M:.2f} million", f"{e.size_MB:.0f} MB", f"{e.cpu_ms:.0f} ms"] for e in eff.itertuples()])
+    mt = pd.read_csv("results/ResNet50/matched.csv").groupby(["train_on", "test_on", "model"]).matched_auc.mean()
+    fig, ax = plt.subplots(figsize=(13, 3.8))
+    for i, (lab, m, r) in enumerate(dots):
+        ax.scatter(np.full(3, i - .14), m, color="white", edgecolor="black", s=40, zorder=3, label="MobileNetV3 + CBAM" if i == 0 else None)
+        ax.scatter(np.full(3, i + .14), r, color="black", marker="s", s=36, zorder=3, label="ResNet50 + CBAM" if i == 0 else None)
+        ax.hlines(m.mean(), i - .26, i - .02, color="black", lw=1)
+        ax.hlines(r.mean(), i + .02, i + .26, color="black", lw=2)
+    ax.axvline(1.5, color="grey", lw=.8)
+    ax.text(.5, 1.01, "same dataset", ha="center", fontsize=9)
+    ax.text(3.5, 1.01, "new dataset (never seen in training)", ha="center", fontsize=9)
+    ax.set_xticks(range(len(dots)), [d[0] for d in dots], fontsize=8.5)
+    ax.axhline(.5, color="grey", ls=":", lw=.8)
+    ax.set_ylim(.45, 1.04)
+    ax.set_ylabel("ROC-AUC")
+    ax.legend(fontsize=8.5, loc="lower left")
+    ax.grid(axis="y", alpha=.3)
+    fig.tight_layout()
+    fig.savefig(FIG / "fig_resnet_baseline.png")
+    plt.close(fig)
+    fig, axes = plt.subplots(1, 4, figsize=(14, 3.4))
+    for ax, (tr, te, lab, _) in zip(axes, BASE[2:]):
+        cms = [confusion_matrix(d.label, (d.p_bleached >= .5).astype(int), labels=[0, 1]) for d in
+               (preds(RN / f"resnet50_cbam_multi_raw_{tr}_s{s}", te) for s in SEEDS)]
+        cm_panel(ax, cms, lab, ylabel=ax is axes[0])
+    fig.tight_layout()
+    fig.savefig(FIG / "fig_resnet_confusion.png")
+    plt.close(fig)
+    eff = eff.set_index("model")
+    facts = dict(RN_PARAMS=f"{eff.loc['ResNet50 + CBAM', 'params_M']:.1f}", RN_MS=f"{eff.loc['ResNet50 + CBAM', 'cpu_ms']:.0f}",
+                 MB_MS=f"{eff.loc['MobileNetV3 + CBAM', 'cpu_ms']:.0f}",
+                 RN_X=f"{eff.loc['ResNet50 + CBAM', 'params_M'] / eff.loc['MobileNetV3 + CBAM', 'params_M']:.0f}",
+                 RN_SLOW=f"{eff.loc['ResNet50 + CBAM', 'cpu_ms'] / eff.loc['MobileNetV3 + CBAM', 'cpu_ms']:.0f}",
+                 MT_EN_R=f"{mt[('esahit', 'noaa_all', 'ResNet50')]:.2f}", MT_EN_M=f"{mt[('esahit', 'noaa_all', 'MobileNetV3')]:.2f}",
+                 MT_NE_R=f"{mt[('noaa', 'esahit_all', 'ResNet50')]:.2f}", MT_NE_M=f"{mt[('noaa', 'esahit_all', 'MobileNetV3')]:.2f}")
+    return t, t_eff, facts
+
+
 # ------------------------------------------------------------------ 7. XAI
 def xai_tables_and_figs():
     out = {}
@@ -447,6 +512,8 @@ def main():
     t["TAB_SINGLE"], t["TAB_ATTENTION"] = table_single()
     t["TAB_CORALSCAPES"], chk, mat = coralscapes()
     t["TAB_LOO"], t["TAB_LOO_IN"] = loo()
+    t["TAB_RESNET"], t["TAB_RESNET_EFF"], rf = resnet()
+    t.update(rf)
     t["TAB_SANITY"], t["TAB_FAITH"], sc = xai_tables_and_figs()
     if not a.skip_heatmaps:
         fig_heatmaps()

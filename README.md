@@ -29,7 +29,7 @@ Underwater enhancement (white balance + CLAHE) was tested and lowered AUC, so th
 | `xai/` | Grad-CAM heatmaps and their sanity / faithfulness / brightness-shortcut checks |
 | `analysis/` | Extra checks on saved predictions (brightness baseline, train-on-two comparison) |
 | `app/` | Demo app (upload a photo, get the prediction and a heatmap) |
-| `training/` | Role B (ResNet50), not started |
+| `training/` | Role B teammate's ResNet50 + CBAM pipeline (merged; its own recipe). The ResNet50 baseline in our results uses `MobileNet/run_resnet.py` so the recipe matches |
 | `results/` | Result tables (CSV) for every experiment, see `results/README.md` |
 | `runs/` | Per-run config, training history and prediction files (model weights stay local) |
 | `reports/` | Final report (`final_report/`) and XAI outputs (`xai/`) |
@@ -47,6 +47,7 @@ python preprocessing/enhance.py --method wbclahe
 python MobileNet/run_preproc.py                        # same model on enhanced images              -> runs/MobileNet_v3
 python MobileNet/eval_coralscapes.py                   # trained models on Coralscapes             -> results/coralscapes
 python MobileNet/run_loo.py                            # train on two datasets, test on the third  -> runs/MobileNet_v4
+python MobileNet/run_resnet.py                         # ResNet50 baseline, same recipe            -> runs/ResNet50
 python analysis/coralscapes_checks.py
 python analysis/compare_loo.py
 python xai/explain.py --run runs/MobileNet_v2/mbv3_cbam_multi_raw_noaa_s42 --test noaa --split test
