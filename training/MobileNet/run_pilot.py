@@ -1,7 +1,7 @@
 """Pilot: does the improved CBAM (cbam_multi) or SE beat no attention?  Runs seed by seed.
 
 Run from the repo root (Anaconda prompt, env active):
-    python MobileNet/run_pilot.py
+    python training/MobileNet/run_pilot.py
 
 New runs (15):  per seed  NOAA: se, cbam_multi   |   esahit: none, se, cbam_multi
 Reused (v1, same code path, results/MobileNet/results.csv):  NOAA: none, cbam   |   esahit: cbam
@@ -46,7 +46,7 @@ def train(train_on, cross, att, seed):
     t0 = time.time()
     say(f"RUN  {run}: started {time.strftime('%H:%M')}")
     with open(LOG / f"{run}.txt", "w") as f:
-        rc = subprocess.run([sys.executable, "-u", "MobileNet/train.py", "--train", train_on, "--cross", cross,
+        rc = subprocess.run([sys.executable, "-u", "training/MobileNet/train.py", "--train", train_on, "--cross", cross,
                              "--attention", att, "--seed", str(seed), "--out", str(OUT),
                              "--results-csv", str(RES)], stdout=f, stderr=subprocess.STDOUT).returncode
     if rc != 0:

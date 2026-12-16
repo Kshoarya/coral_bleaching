@@ -10,7 +10,7 @@ Role B — Step 5: Training script, following the exact schedule in the brief:
                     without improvement
 
 Usage:
-    python training/train.py --csv data/dummy_splits.csv --variant raw \
+    python training/ResNet50/train.py --csv data/dummy_splits.csv --variant raw \
         --dataset_filter noaa --use_cbam --epochs 30 --seed 42 \
         --out results/training/run1
 """

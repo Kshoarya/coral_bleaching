@@ -4,8 +4,8 @@ Results row (shared format): run, model, attention, variant, train_on, test_on, 
 recall, specificity, f1, roc_auc  (+ extras: balanced_accuracy, pr_auc, ece, f1_ci, auc_ci, n)
 Predictions file: path, label, pred, p_bleached
 
-Re-test a saved run on any data:   python MobileNet/evaluate.py --run runs/MobileNet/<run> --test esahit --split all
-Is model A really better than B?   python MobileNet/evaluate.py --mcnemar <preds_A.csv> <preds_B.csv>
+Re-test a saved run on any data:   python training/MobileNet/evaluate.py --run runs/MobileNet/<run> --test esahit --split all
+Is model A really better than B?   python training/MobileNet/evaluate.py --mcnemar <preds_A.csv> <preds_B.csv>
 """
 import argparse
 import json

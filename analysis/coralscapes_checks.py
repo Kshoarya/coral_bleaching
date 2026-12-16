@@ -6,7 +6,7 @@
    Brightness cannot separate these pairs (a brightness rule scores 0.5), so whatever the model scores above 0.5
    comes from other features (texture, colour pattern, shape).
 
-Run from the repo root after MobileNet/eval_coralscapes.py:
+Run from the repo root after training/MobileNet/eval_coralscapes.py:
     python analysis/coralscapes_checks.py
 """
 import glob
@@ -19,7 +19,7 @@ import pandas as pd
 from sklearn.metrics import roc_auc_score
 
 sys.path.insert(0, "xai")
-sys.path.insert(0, "MobileNet")
+sys.path.insert(0, "training/MobileNet")
 import explain as X  # noqa: E402
 from data import load_splits, select  # noqa: E402
 

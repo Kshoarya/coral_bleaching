@@ -1,10 +1,10 @@
 """Train MobileNetV3 (+ CBAM) on one dataset, then test on its test split AND on an unseen dataset.
 
 Run from the repo root:
-  python MobileNet/train.py --train noaa --cross esahit                     # MobileNetV3 + CBAM, raw images
-  python MobileNet/train.py --train noaa --cross esahit --attention none    # ablation: no attention
-  python MobileNet/train.py --train esahit --cross noaa                     # reverse direction
-  python MobileNet/train.py --train noaa --cross esahit --variant wbclahe   # Role A's enhanced images
+  python training/MobileNet/train.py --train noaa --cross esahit                     # MobileNetV3 + CBAM, raw images
+  python training/MobileNet/train.py --train noaa --cross esahit --attention none    # ablation: no attention
+  python training/MobileNet/train.py --train esahit --cross noaa                     # reverse direction
+  python training/MobileNet/train.py --train noaa --cross esahit --variant wbclahe   # Role A's enhanced images
 
 Saves runs/MobileNet/<run>/{best.pt, config.json, history.csv, preds_*.csv}
 and appends to results/MobileNet/results.csv

@@ -1,4 +1,4 @@
-# MobileNet/ (Lead): MobileNetV3 + CBAM
+# training/MobileNet/ (Lead): MobileNetV3 + CBAM
 
 The small, fast model. Same training recipe as Role B's ResNet50, so the two can be compared directly.
 
@@ -14,14 +14,15 @@ The small, fast model. Same training recipe as Role B's ResNet50, so the two can
 | `run_preproc.py` | Final model on enhanced (`wbclahe`) images, 3 seeds (runs/MobileNet_v3) |
 | `eval_coralscapes.py` | Tests the trained models on Coralscapes patches, no training (results/coralscapes) |
 | `run_loo.py` | Train on two datasets, test on the third, 3 seeds (runs/MobileNet_v4) |
-| `run_resnet.py` | ResNet50 baseline: same recipe and CBAM at 3 depths, 3 seeds, compared with MobileNetV3 on the same images (runs/ResNet50, results/ResNet50) |
+
+The ResNet50 baseline with this same recipe is `training/ResNet50/run_resnet.py`; it uses the code in this folder.
 
 Run everything from the repo root, for example:
 
 ```
-python MobileNet/train.py --train noaa --cross esahit --attention cbam_multi
-python MobileNet/train.py --splits splits/three_datasets.csv --train noaa esahit --cross coralscapes --attention cbam_multi
-python MobileNet/benchmark.py --run runs/MobileNet_v2/mbv3_cbam_multi_raw_noaa_s42 --compare
+python training/MobileNet/train.py --train noaa --cross esahit --attention cbam_multi
+python training/MobileNet/train.py --splits splits/three_datasets.csv --train noaa esahit --cross coralscapes --attention cbam_multi
+python training/MobileNet/benchmark.py --run runs/MobileNet_v2/mbv3_cbam_multi_raw_noaa_s42 --compare
 ```
 
 Quick test without a GPU: add `--epochs 1 --max-steps 3 --workers 0`.

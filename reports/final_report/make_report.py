@@ -2,6 +2,7 @@
 
 Only reads saved predictions / checkpoints (no training). Run from the repo root with the 'coral' env:
     python reports/final_report/make_report.py            (add --skip-heatmaps to reuse existing heatmap figures)
+The .html files (template and output) are kept locally, not on GitHub; without the template this script cannot run.
 Then print final_report.html to PDF (any browser: Print -> Save as PDF, no headers/footers).
 
 Model shown everywhere (except the ResNet50 baseline section) = the final model: MobileNetV3-Large + CBAM at 3 depths, raw images, seeds 42 / 7 / 2026.
@@ -22,7 +23,7 @@ from sklearn.metrics import (average_precision_score, balanced_accuracy_score, c
                              roc_auc_score, roc_curve)
 
 ROOT = Path(".").resolve()
-for p in ("MobileNet", "xai", "."):
+for p in ("training/MobileNet", "xai", "."):
     sys.path.insert(0, str(ROOT / p))
 from data import load_splits, select  # noqa: E402
 

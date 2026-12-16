@@ -1,6 +1,6 @@
 """Combine all seeds into report-ready tables.
 
-python MobileNet/summarize_seeds.py
+python training/MobileNet/summarize_seeds.py
 
 Writes:
   results/MobileNet/summary_seeds.csv   mean ± std over seeds, per configuration and test set

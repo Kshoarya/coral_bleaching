@@ -1,7 +1,7 @@
 """Model size and speed: parameters, MB, GFLOPs, ms per image on CPU (and GPU).
 
-python MobileNet/benchmark.py --run runs/MobileNet/<run>            # your trained model
-python MobileNet/benchmark.py --compare                                # MobileNetV3 vs ResNet50, with/without CBAM
+python training/MobileNet/benchmark.py --run runs/MobileNet/<run>            # your trained model
+python training/MobileNet/benchmark.py --compare                                # MobileNetV3 vs ResNet50, with/without CBAM
 Appends to results/MobileNet/efficiency.csv
 """
 import argparse

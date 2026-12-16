@@ -25,7 +25,7 @@ Why this combination, and why these settings
 Make the enhanced copies of the whole dataset (from the repo root):
     python preprocessing/enhance.py --method wbclahe
     -> data/enhanced/wbclahe/<rel_path>.png  (same relative path as data/raw/, saved losslessly as PNG)
-Training then uses them with:  python MobileNet/train.py ... --variant wbclahe
+Training then uses them with:  python training/MobileNet/train.py ... --variant wbclahe
 Before/after picture for a visual check:
     python preprocessing/enhance.py --method wbclahe --preview
 """

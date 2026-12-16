@@ -4,7 +4,7 @@ without re-training. Useful for re-scoring on esahit after you try an
 improvement idea (tile testing / AdaBN / etc.) in step 17.
 
 Usage:
-    python training/evaluate.py --ckpt results/training/run1/best.pt \
+    python training/ResNet50/evaluate.py --ckpt results/training/run1/best.pt \
         --csv data/dummy_splits.csv --dataset_filter esahit --variant raw \
         --out results/training/run1_esahit_eval
 """

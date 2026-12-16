@@ -7,7 +7,7 @@ x 3 seeds (42, 7, 2026) = 9 runs. MobileNetV3 + CBAM-multi, raw images, same rec
 
 Run from the repo root (Anaconda prompt, env 'coral' active), AFTER the Coralscapes train split is downloaded and
 preprocessing/make_coralscapes_patches.py has been re-run (it writes splits/three_datasets.csv):
-    python MobileNet/run_loo.py
+    python training/MobileNet/run_loo.py
 
 - Runs go to runs/MobileNet_v4/, numbers to results/MobileNet_v4/results.csv, full logs to logs/v4/<run>.txt
 - shared/splits_share.csv is NOT changed: splits/three_datasets.csv = the team split + the Coralscapes rows
@@ -40,7 +40,7 @@ def train(train_on, cross, seed):
     t0 = time.time()
     say(f"RUN  {run}: started {time.strftime('%H:%M')}  (progress: {LOG / (run + '.txt')})")
     with open(LOG / f"{run}.txt", "w") as f:
-        rc = subprocess.run([sys.executable, "-u", "MobileNet/train.py", "--splits", SPLITS, "--train", *train_on,
+        rc = subprocess.run([sys.executable, "-u", "training/MobileNet/train.py", "--splits", SPLITS, "--train", *train_on,
                              "--cross", cross, "--attention", ATT, "--variant", "raw", "--seed", str(seed),
                              "--out", str(OUT), "--results-csv", str(RES)],
                             stdout=f, stderr=subprocess.STDOUT).returncode

@@ -19,7 +19,7 @@ from pytorch_grad_cam.utils.image import show_cam_on_image
 from pytorch_grad_cam.utils.model_targets import ClassifierOutputTarget
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "MobileNet"))
+sys.path.insert(0, str(ROOT / "training" / "MobileNet"))
 sys.path.insert(0, str(ROOT))
 from data import CLASS_NAMES, build_transforms  # noqa: E402
 from models import CoralNet  # noqa: E402

@@ -1,11 +1,11 @@
 """ResNet50 baseline: the SAME recipe as the final MobileNetV3 model, only the backbone changes.
 
 ResNet50 (ImageNet, timm) + residual CBAM after layer2, layer3, layer4 (28x28, 14x14, 7x7: the same three depths
-as MobileNetV3's cbam_multi), raw images, same split, same training settings (MobileNet/train.py defaults),
+as MobileNetV3's cbam_multi), raw images, same split, same training settings (training/MobileNet/train.py defaults),
 seeds 42, 7, 2026.
 
 Run from the repo root (Anaconda prompt, env active):
-    python MobileNet/run_resnet.py
+    python training/ResNet50/run_resnet.py
 
 Per seed: train on NOAA (test NOAA test + all esahit), train on esahit (test esahit test + all NOAA),
 then both models are also scored on all Coralscapes patches (no training on it).
@@ -26,7 +26,8 @@ import pandas as pd
 import torch
 from sklearn.metrics import roc_auc_score
 
-sys.path.insert(0, str(Path(__file__).parent))
+# data, evaluate and models come from training/MobileNet (same recipe), not from the files next to this script
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "MobileNet"))
 from data import load_splits, select  # noqa: E402
 from evaluate import evaluate_and_log  # noqa: E402
 from models import CoralNet  # noqa: E402
@@ -54,7 +55,7 @@ def train(tr, cross, s):
     t0 = time.time()
     say(f"RUN  {run}: started {time.strftime('%H:%M')}")
     with open(LOG / f"{run}.txt", "w") as f:
-        rc = subprocess.run([sys.executable, "-u", "MobileNet/train.py", "--backbone", "resnet50",
+        rc = subprocess.run([sys.executable, "-u", "training/MobileNet/train.py", "--backbone", "resnet50",
                              "--attention", "cbam_multi", "--train", tr, "--cross", cross, "--seed", str(s),
                              "--out", str(OUT), "--results-csv", str(RES / "results.csv")],
                             stdout=f, stderr=subprocess.STDOUT).returncode

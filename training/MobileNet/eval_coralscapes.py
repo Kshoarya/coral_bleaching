@@ -7,7 +7,7 @@ Writes  runs/MobileNet_v2/<run>/preds_coralscapes_{all,test}.csv   and   results
 Then    paired AUC difference CBAM-multi minus no-attention on the same patches -> results/coralscapes/attention_delta.csv
 
 Run from the repo root (after preprocessing/make_coralscapes_patches.py):
-    python MobileNet/eval_coralscapes.py
+    python training/MobileNet/eval_coralscapes.py
 """
 import json
 import sys

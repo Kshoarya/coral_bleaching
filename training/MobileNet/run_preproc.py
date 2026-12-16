@@ -2,7 +2,7 @@
 
 Run from the repo root (Anaconda prompt, env 'coral' active), AFTER making the images:
     python preprocessing/enhance.py --method wbclahe
-    python MobileNet/run_preproc.py
+    python training/MobileNet/run_preproc.py
 
 6 runs: per seed  train NOAA -> test NOAA test + all esahit   |   train esahit -> test esahit test + all NOAA
 - Each run's full output goes to logs/v3/<run>.txt
@@ -45,7 +45,7 @@ def train(train_on, cross, seed):
     t0 = time.time()
     say(f"RUN  {run}: started {time.strftime('%H:%M')}  (progress: {LOG / (run + '.txt')})")
     with open(LOG / f"{run}.txt", "w") as f:
-        rc = subprocess.run([sys.executable, "-u", "MobileNet/train.py", "--train", train_on, "--cross", cross,
+        rc = subprocess.run([sys.executable, "-u", "training/MobileNet/train.py", "--train", train_on, "--cross", cross,
                              "--attention", ATT, "--variant", VARIANT, "--seed", str(seed), "--out", str(OUT),
                              "--results-csv", str(RES)], stdout=f, stderr=subprocess.STDOUT).returncode
     if rc != 0:

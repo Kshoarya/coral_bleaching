@@ -15,7 +15,7 @@ gpu = torch.cuda.is_available()
 print(f"[{'ok' if gpu else '!!'}]  torch {torch.__version__} | GPU: {torch.cuda.get_device_name(0) if gpu else 'NOT FOUND'}")
 ok &= gpu
 
-for f in ["shared/splits_share.csv", "MobileNet/train.py", "MobileNet/models.py", "xai/explain.py", "app/app.py"]:
+for f in ["shared/splits_share.csv", "training/MobileNet/train.py", "training/MobileNet/models.py", "xai/explain.py", "app/app.py"]:
     there = os.path.exists(f)
     ok &= there
     print(f"[{'ok' if there else '!!'}]  {f}")

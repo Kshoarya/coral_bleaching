@@ -8,8 +8,8 @@
 python xai/explain.py --run runs/MobileNet_v2/mbv3_cbam_multi_raw_noaa_s42 --test noaa --split test
 python xai/explain.py --run runs/MobileNet_v2/mbv3_cbam_multi_raw_noaa_s42 --test esahit --split all
 
-# Role B's ResNet50 (needs their training/models.py with load_model(path))
-python xai/explain.py --model-code training/models.py --weights <their best.pt> --layer attention --name resnet50_cbam --test noaa --split test
+# Role B's ResNet50 (needs their training/ResNet50/models.py with load_model(path))
+python xai/explain.py --model-code training/ResNet50/models.py --weights <their best.pt> --layer attention --name resnet50_cbam --test noaa --split test
 ```
 
 Outputs go to `reports/xai/<model>__<test>_<split>/`. Copy the grids you use in the report to `reports/figures/`.

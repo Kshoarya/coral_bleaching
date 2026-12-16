@@ -3,7 +3,7 @@
 Is ResNet50's better cross-dataset AUC real coral understanding, or a stronger 'white = bleached' rule?
 Matched AUC uses only bleached/healthy pairs within 10 brightness levels of each other (brightness alone = 0.5 there).
 
-Run from the repo root (after MobileNet/run_resnet.py):   python analysis/resnet_checks.py
+Run from the repo root (after training/ResNet50/run_resnet.py):   python analysis/resnet_checks.py
 Writes results/ResNet50/matched.csv
 """
 import sys

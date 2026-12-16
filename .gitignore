@@ -15,3 +15,5 @@ __pycache__/
 logs/
 # personal notes and review PDFs (not part of the project)
 personal_docs/
+# HTML used to build the report PDF (local only)
+*.html

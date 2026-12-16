@@ -6,7 +6,7 @@ Works with BOTH team models:
   python xai/explain.py --run runs/MobileNet/mbv3_cbam_raw_noaa_s42 --test esahit --split all
 
   # Role B's ResNet50: point to their model code, weights and the layer to explain
-  python xai/explain.py --model-code training/models.py --weights path/to/best.pt --layer attention \
+  python xai/explain.py --model-code training/ResNet50/models.py --weights path/to/best.pt --layer attention \
                         --name resnet50_cbam --test noaa --split test
 
 Outputs in <out>/<name>__<test>_<split>/
@@ -42,7 +42,7 @@ from pytorch_grad_cam.utils.model_targets import ClassifierOutputTarget
 from scipy.stats import spearmanr
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "MobileNet"))
+sys.path.insert(0, str(ROOT / "training" / "MobileNet"))
 from data import CLASS_NAMES, MEAN, STD, CoralDataset, build_transforms, load_splits, select  # noqa: E402
 
 matplotlib.use("Agg")
